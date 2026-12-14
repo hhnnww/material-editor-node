@@ -1,2 +1,2 @@
-call npm run preview
+call pnpm run preview
 pause

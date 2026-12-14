@@ -4,8 +4,7 @@
     "**/*.tsx"
   ],
   "exclude": [
-    "C:/Users/aimlo/AppData/Local/Temp/**",
-    "src/components/ui/**/*"
+    "C:/Users/aimlo/AppData/Local/Temp/**"
   ],
   "compilerOptions": {
     "target": "ES2022",
@@ -20,7 +19,7 @@
       ]
     },
     "lib": [
-      "ES2022",
+      "ES2023",
       "DOM",
       "DOM.Iterable"
     ],

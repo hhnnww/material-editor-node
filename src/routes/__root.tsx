@@ -1,7 +1,6 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { createRootRouteWithContext, HeadContent, Scripts } from "@tanstack/react-router";
-import { TooltipProvider } from "#/components/ui/tooltip";
-import { Toaster } from "@/components/ui/sonner";
+import { ToastStack, ToastStackProvider } from "#/components/arc/toast-stack/toast-stack";
 import appCss from "../styles.css?url";
 
 interface MyRouterContext {
@@ -36,13 +35,15 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 
 function RootDocument({ children }: { children: React.ReactNode }) {
 	return (
-		<html lang="en">
+		<html lang="zh-CN" data-theme="dark" className="dark">
 			<head>
 				<HeadContent />
 			</head>
-			<body className="dark">
-				<TooltipProvider>{children}</TooltipProvider>
-				<Toaster />
+			<body>
+				<ToastStackProvider>
+					{children}
+					<ToastStack position="bottom-center" />
+				</ToastStackProvider>
 				<Scripts />
 			</body>
 		</html>

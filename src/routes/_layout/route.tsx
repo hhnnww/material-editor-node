@@ -1,5 +1,5 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
-import { LayHeader } from "./-component/lay-header";
+import { LayHeader } from "#/components/layout/app-header";
 
 export const Route = createFileRoute("/_layout")({
 	component: RouteComponent,

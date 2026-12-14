@@ -4,7 +4,7 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { nitro } from "nitro/vite";
 import { defineConfig } from "vite";
-import { vitePluginLocalImage } from "#/lib/vite-plug";
+import { vitePluginLocalImage } from "#/lib/vite-plugin-local-image";
 
 const config = defineConfig({
 	optimizeDeps: {

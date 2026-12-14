@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { MAF_制作详情 } from "./-component/MAF_制作详情";
-import { MAF_制作首图 } from "./-component/MAF_制作首图";
-import { MafFolderOperations } from "./-component/MAF_文件夹操作";
-import { MafMaterialInfo } from "./-component/MAF_素材信息";
-import { MAF_路径输入 } from "./-component/MAF_路径输入";
-import { MafPublishToTaobao } from "./-component/maf-发布到淘宝";
-import { useMafStore } from "./-component/store";
+import { MAF_制作详情 } from "#/features/material-editor/components/detail-editor-section";
+import { MAF_制作首图 } from "#/features/material-editor/components/cover-editor-section";
+import { MafFolderOperations } from "#/features/material-editor/components/folder-operations-section";
+import { MafMaterialInfo } from "#/features/material-editor/components/material-info-section";
+import { MAF_路径输入 } from "#/features/material-editor/components/path-input-section";
+import { MafPublishToTaobao } from "#/features/material-editor/components/taobao-publish-section";
+import { useMafStore } from "#/features/material-editor/store/material-editor.store";
 
 export const Route = createFileRoute("/_layout/maf/")({
 	component: RouteComponent,

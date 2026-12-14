@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "hugeicons": {
+      "commit": "2ecd7f44418c84c75d9d21b4d08a91c6f8b8bf4c",
+      "computedHash": "05e27bb0e949b56e1076448a38127d0cd4a2ab1210da67dfa683b3ea1875fc61",
+      "skillPath": "skills/hugeicons/SKILL.md",
+      "source": "hugeicons/hugeicons",
+      "sourceType": "github"
+    },
+    "hugeicons-migrate": {
+      "commit": "2ecd7f44418c84c75d9d21b4d08a91c6f8b8bf4c",
+      "computedHash": "fc4bebe1484db684462e5afa111ef8f362b719eaeeb9f40aa6dda69473188ab9",
+      "skillPath": "skills/hugeicons-migrate/SKILL.md",
+      "source": "hugeicons/hugeicons",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

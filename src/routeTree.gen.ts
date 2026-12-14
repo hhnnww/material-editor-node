@@ -11,11 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as LayoutRouteRouteImport } from './routes/_layout/route'
 import { Route as LayoutIndexRouteImport } from './routes/_layout.index'
-import { Route as ApiSplatRouteImport } from './routes/api.$'
 import { Route as LayoutAuto_actionRouteRouteImport } from './routes/_layout.auto_action/route'
-import { Route as LayoutUp_baiduIndexRouteImport } from './routes/_layout.up_baidu/index'
-import { Route as LayoutMafIndexRouteImport } from './routes/_layout.maf/index'
+import { Route as ApiSplatRouteImport } from './routes/api.$'
 import { Route as LayoutAuto_actionIndexRouteImport } from './routes/_layout.auto_action/index'
+import { Route as LayoutBaidu_linksIndexRouteImport } from './routes/_layout.baidu_links/index'
+import { Route as LayoutMafIndexRouteImport } from './routes/_layout.maf/index'
 import { Route as ApiRpcSplatRouteImport } from './routes/api.rpc.$'
 
 const LayoutRouteRoute = LayoutRouteRouteImport.update({
@@ -27,30 +27,30 @@ const LayoutIndexRoute = LayoutIndexRouteImport.update({
   path: '/',
   getParentRoute: () => LayoutRouteRoute,
 } as any)
-const ApiSplatRoute = ApiSplatRouteImport.update({
-  id: '/api/$',
-  path: '/api/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const LayoutAuto_actionRouteRoute = LayoutAuto_actionRouteRouteImport.update({
   id: '/auto_action',
   path: '/auto_action',
   getParentRoute: () => LayoutRouteRoute,
 } as any)
-const LayoutUp_baiduIndexRoute = LayoutUp_baiduIndexRouteImport.update({
-  id: '/up_baidu/',
-  path: '/up_baidu/',
+const ApiSplatRoute = ApiSplatRouteImport.update({
+  id: '/api/$',
+  path: '/api/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LayoutAuto_actionIndexRoute = LayoutAuto_actionIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LayoutAuto_actionRouteRoute,
+} as any)
+const LayoutBaidu_linksIndexRoute = LayoutBaidu_linksIndexRouteImport.update({
+  id: '/baidu_links/',
+  path: '/baidu_links/',
   getParentRoute: () => LayoutRouteRoute,
 } as any)
 const LayoutMafIndexRoute = LayoutMafIndexRouteImport.update({
   id: '/maf/',
   path: '/maf/',
   getParentRoute: () => LayoutRouteRoute,
-} as any)
-const LayoutAuto_actionIndexRoute = LayoutAuto_actionIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => LayoutAuto_actionRouteRoute,
 } as any)
 const ApiRpcSplatRoute = ApiRpcSplatRouteImport.update({
   id: '/api/rpc/$',
@@ -64,16 +64,16 @@ export interface FileRoutesByFullPath {
   '/api/$': typeof ApiSplatRoute
   '/api/rpc/$': typeof ApiRpcSplatRoute
   '/auto_action/': typeof LayoutAuto_actionIndexRoute
+  '/baidu_links/': typeof LayoutBaidu_linksIndexRoute
   '/maf/': typeof LayoutMafIndexRoute
-  '/up_baidu/': typeof LayoutUp_baiduIndexRoute
 }
 export interface FileRoutesByTo {
   '/api/$': typeof ApiSplatRoute
   '/': typeof LayoutIndexRoute
   '/api/rpc/$': typeof ApiRpcSplatRoute
   '/auto_action': typeof LayoutAuto_actionIndexRoute
+  '/baidu_links': typeof LayoutBaidu_linksIndexRoute
   '/maf': typeof LayoutMafIndexRoute
-  '/up_baidu': typeof LayoutUp_baiduIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -83,8 +83,8 @@ export interface FileRoutesById {
   '/_layout/': typeof LayoutIndexRoute
   '/api/rpc/$': typeof ApiRpcSplatRoute
   '/_layout/auto_action/': typeof LayoutAuto_actionIndexRoute
+  '/_layout/baidu_links/': typeof LayoutBaidu_linksIndexRoute
   '/_layout/maf/': typeof LayoutMafIndexRoute
-  '/_layout/up_baidu/': typeof LayoutUp_baiduIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -94,10 +94,10 @@ export interface FileRouteTypes {
     | '/api/$'
     | '/api/rpc/$'
     | '/auto_action/'
+    | '/baidu_links/'
     | '/maf/'
-    | '/up_baidu/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/api/$' | '/' | '/api/rpc/$' | '/auto_action' | '/maf' | '/up_baidu'
+  to: '/api/$' | '/' | '/api/rpc/$' | '/auto_action' | '/baidu_links' | '/maf'
   id:
     | '__root__'
     | '/_layout'
@@ -106,8 +106,8 @@ export interface FileRouteTypes {
     | '/_layout/'
     | '/api/rpc/$'
     | '/_layout/auto_action/'
+    | '/_layout/baidu_links/'
     | '/_layout/maf/'
-    | '/_layout/up_baidu/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -132,13 +132,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutIndexRouteImport
       parentRoute: typeof LayoutRouteRoute
     }
-    '/api/$': {
-      id: '/api/$'
-      path: '/api/$'
-      fullPath: '/api/$'
-      preLoaderRoute: typeof ApiSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_layout/auto_action': {
       id: '/_layout/auto_action'
       path: '/auto_action'
@@ -146,11 +139,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutAuto_actionRouteRouteImport
       parentRoute: typeof LayoutRouteRoute
     }
-    '/_layout/up_baidu/': {
-      id: '/_layout/up_baidu/'
-      path: '/up_baidu'
-      fullPath: '/up_baidu/'
-      preLoaderRoute: typeof LayoutUp_baiduIndexRouteImport
+    '/api/$': {
+      id: '/api/$'
+      path: '/api/$'
+      fullPath: '/api/$'
+      preLoaderRoute: typeof ApiSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_layout/auto_action/': {
+      id: '/_layout/auto_action/'
+      path: '/'
+      fullPath: '/auto_action/'
+      preLoaderRoute: typeof LayoutAuto_actionIndexRouteImport
+      parentRoute: typeof LayoutAuto_actionRouteRoute
+    }
+    '/_layout/baidu_links/': {
+      id: '/_layout/baidu_links/'
+      path: '/baidu_links'
+      fullPath: '/baidu_links/'
+      preLoaderRoute: typeof LayoutBaidu_linksIndexRouteImport
       parentRoute: typeof LayoutRouteRoute
     }
     '/_layout/maf/': {
@@ -159,13 +166,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/maf/'
       preLoaderRoute: typeof LayoutMafIndexRouteImport
       parentRoute: typeof LayoutRouteRoute
-    }
-    '/_layout/auto_action/': {
-      id: '/_layout/auto_action/'
-      path: '/'
-      fullPath: '/auto_action/'
-      preLoaderRoute: typeof LayoutAuto_actionIndexRouteImport
-      parentRoute: typeof LayoutAuto_actionRouteRoute
     }
     '/api/rpc/$': {
       id: '/api/rpc/$'
@@ -194,15 +194,15 @@ const LayoutAuto_actionRouteRouteWithChildren =
 interface LayoutRouteRouteChildren {
   LayoutAuto_actionRouteRoute: typeof LayoutAuto_actionRouteRouteWithChildren
   LayoutIndexRoute: typeof LayoutIndexRoute
+  LayoutBaidu_linksIndexRoute: typeof LayoutBaidu_linksIndexRoute
   LayoutMafIndexRoute: typeof LayoutMafIndexRoute
-  LayoutUp_baiduIndexRoute: typeof LayoutUp_baiduIndexRoute
 }
 
 const LayoutRouteRouteChildren: LayoutRouteRouteChildren = {
   LayoutAuto_actionRouteRoute: LayoutAuto_actionRouteRouteWithChildren,
   LayoutIndexRoute: LayoutIndexRoute,
+  LayoutBaidu_linksIndexRoute: LayoutBaidu_linksIndexRoute,
   LayoutMafIndexRoute: LayoutMafIndexRoute,
-  LayoutUp_baiduIndexRoute: LayoutUp_baiduIndexRoute,
 }
 
 const LayoutRouteRouteWithChildren = LayoutRouteRoute._addFileChildren(
