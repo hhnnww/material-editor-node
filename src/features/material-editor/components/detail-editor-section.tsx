@@ -1,17 +1,21 @@
+import Box from "@mui/material/Box";
+import Grid from "@mui/material/Grid";
+import Paper from "@mui/material/Paper";
+import Typography from "@mui/material/Typography";
 import { useMutation } from "@tanstack/react-query";
-import { useToastStack } from "#/components/arc/toast-stack/toast-stack";
 import { useAppForm } from "#/components/form/create-form";
-import { orpc } from "#/lib/orpc-client";
-import { useMafStore } from "#/features/material-editor/store/material-editor.store";
+import { useToast } from "#/components/mui/toast-provider";
 import { maf_详情表单参数 } from "#/features/material-editor/schemas/detail-form.schema";
+import { useMafStore } from "#/features/material-editor/store/material-editor.store";
+import { orpc } from "#/lib/orpc-client";
 
 export function MAF_制作详情() {
-	const { toast } = useToastStack();
+	const { toast } = useToast();
 	const mutation = useMutation(
 		orpc.detail.generate.mutationOptions({
 			onSuccess: () => {
 				toast({
-					type: "success",
+					severity: "success",
 					title: "制作详情成功",
 				});
 			},
@@ -73,30 +77,49 @@ export function MAF_制作详情() {
 	});
 
 	return (
-		<form
-			className="item-box"
-			onSubmit={(e) => {
-				e.preventDefault();
-				e.stopPropagation();
-				form.handleSubmit();
-			}}
-		>
-			<h2 className="col-span-12">制作详情</h2>
-			<form.AppField name="rows">{(field) => <field.TextField label="栏数" col={2} type="number" min={1} max={5} step={1} />}</form.AppField>
+		<Paper sx={{ p: 3 }}>
+			<Box
+				component="form"
+				onSubmit={(e) => {
+					e.preventDefault();
+					e.stopPropagation();
+					void form.handleSubmit();
+				}}
+			>
+				<Grid container spacing={2}>
+					<Grid size={12}>
+						<Typography variant="h6">制作详情</Typography>
+					</Grid>
 
-			<form.AppField name="制作效果图">{(field) => <field.SelectField label="制作效果图" options={["制作", "不制作"]} col={2} />}</form.AppField>
+					<form.AppField name="rows">
+						{(field) => <field.NumberField label="栏数" col={2} min={1} max={5} step={1} />}
+					</form.AppField>
 
-			<form.AppField name="制作预览图">{(field) => <field.SelectField label="制作预览图" options={["制作", "不制作"]} col={2} />}</form.AppField>
+					<form.AppField name="制作效果图">
+						{(field) => <field.SelectField label="制作效果图" options={["制作", "不制作"]} col={2} />}
+					</form.AppField>
 
-			<form.AppField name="borderRadius">{(field) => <field.TextField label="小图圆角" col={2} type="number" min={0} max={50} step={5} />}</form.AppField>
+					<form.AppField name="制作预览图">
+						{(field) => <field.SelectField label="制作预览图" options={["制作", "不制作"]} col={2} />}
+					</form.AppField>
 
-			<form.AppField name="innerSpacing">{(field) => <field.TextField label="内边距" type="number" col={2} min={0} max={100} step={5} />}</form.AppField>
+					<form.AppField name="borderRadius">
+						{(field) => <field.NumberField label="小图圆角" col={2} min={0} max={50} step={5} />}
+					</form.AppField>
 
-			<form.AppField name="outerSpacing">{(field) => <field.TextField label="外边距" type="number" col={2} min={0} max={100} step={5} />}</form.AppField>
+					<form.AppField name="innerSpacing">
+						{(field) => <field.NumberField label="内边距" col={2} min={0} max={100} step={5} />}
+					</form.AppField>
 
-			<form.AppForm>
-				<form.SubmitButtonField label="制作详情" />
-			</form.AppForm>
-		</form>
+					<form.AppField name="outerSpacing">
+						{(field) => <field.NumberField label="外边距" col={2} min={0} max={100} step={5} />}
+					</form.AppField>
+
+					<form.AppForm>
+						<form.SubmitButtonField label="制作详情" />
+					</form.AppForm>
+				</Grid>
+			</Box>
+		</Paper>
 	);
 }

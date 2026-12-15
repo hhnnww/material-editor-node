@@ -1,9 +1,13 @@
+import Box from "@mui/material/Box";
+import Grid from "@mui/material/Grid";
+import Paper from "@mui/material/Paper";
+import Typography from "@mui/material/Typography";
 import { useMutation } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { useAppForm } from "#/components/form/create-form";
-import { orpc } from "#/lib/orpc-client";
 import { setting } from "#/config";
 import { useAutoAction } from "#/features/batch-processor/store/batch-processor.store";
+import { orpc } from "#/lib/orpc-client";
 
 export const COM_自动处理面板 = () => {
 	const getAllFolders = useMutation(orpc.batch.listDirectories.mutationOptions());
@@ -43,24 +47,35 @@ export const COM_自动处理面板 = () => {
 	}, [store.shopName, form.setFieldValue, store.firstNum, store.dstPath]);
 
 	return (
-		<form
-			onSubmit={(e) => {
-				e.preventDefault();
-				e.stopPropagation();
-				form.handleSubmit();
-			}}
-			className="item-box"
-		>
-			<h2 className="col-span-12">素材自动处理</h2>
-			<form.AppField name="shopName">{(field) => <field.SelectField col={2} label="店铺" options={setting.shopList} />}</form.AppField>
+		<Paper sx={{ p: 3 }}>
+			<Box
+				component="form"
+				onSubmit={(e) => {
+					e.preventDefault();
+					e.stopPropagation();
+					void form.handleSubmit();
+				}}
+			>
+				<Grid container spacing={2}>
+					<Grid size={12}>
+						<Typography variant="h6">素材自动处理</Typography>
+					</Grid>
 
-			<form.AppField name="firstNum">{(field) => <field.TextField col={2} label="第一个文件夹" type="number" />}</form.AppField>
+					<form.AppField name="shopName">
+						{(field) => <field.SelectField col={2} label="店铺" options={setting.shopList} />}
+					</form.AppField>
 
-			<form.AppField name="dstPath">{(field) => <field.TextField col={8} label="目标文件夹" />}</form.AppField>
+					<form.AppField name="firstNum">
+						{(field) => <field.NumberField col={2} label="第一个文件夹" min={0} step={1} />}
+					</form.AppField>
 
-			<form.AppForm>
-				<form.SubmitButtonField label="自动处理" />
-			</form.AppForm>
-		</form>
+					<form.AppField name="dstPath">{(field) => <field.TextField col={8} label="目标文件夹" />}</form.AppField>
+
+					<form.AppForm>
+						<form.SubmitButtonField label="自动处理" />
+					</form.AppForm>
+				</Grid>
+			</Box>
+		</Paper>
 	);
 };

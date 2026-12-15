@@ -1,21 +1,36 @@
-import { Select } from "#/components/arc/select/select";
+import Grid from "@mui/material/Grid";
+import MenuItem from "@mui/material/MenuItem";
+import MuiTextField from "@mui/material/TextField";
 import { useFieldContext } from "#/components/form/form-context";
 
 export function SelectField(props: { label: string; col: number; options: string[] }) {
 	const field = useFieldContext<string>();
+	const errorMessage = field.state.meta.errors?.filter(Boolean).map(String).join("；") || undefined;
+	const value = props.options.includes(field.state.value) ? field.state.value : "";
+
 	return (
-		<div className={`col-span-${props.col}`}>
-			<Select
+		<Grid size={{ xs: 12, md: props.col }}>
+			<MuiTextField
+				fullWidth
+				select
 				label={props.label}
-				placeholder={props.label}
-				value={field.state.value}
-				onValueChange={(e) => {
-					if (e) {
-						field.handleChange(e);
+				value={value}
+				onChange={(e) => {
+					const next = e.target.value;
+					if (next) {
+						field.handleChange(next);
 					}
 				}}
-				options={props.options.map((item) => ({ value: item, label: item }))}
-			/>
-		</div>
+				onBlur={field.handleBlur}
+				error={Boolean(errorMessage)}
+				helperText={errorMessage}
+			>
+				{props.options.map((item) => (
+					<MenuItem key={item} value={item}>
+						{item}
+					</MenuItem>
+				))}
+			</MuiTextField>
+		</Grid>
 	);
 }

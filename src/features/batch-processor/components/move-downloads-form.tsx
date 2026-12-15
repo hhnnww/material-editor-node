@@ -1,8 +1,12 @@
+import Box from "@mui/material/Box";
+import Grid from "@mui/material/Grid";
+import Paper from "@mui/material/Paper";
+import Typography from "@mui/material/Typography";
 import { useMutation } from "@tanstack/react-query";
 import { useAppForm } from "#/components/form/create-form";
-import { orpc } from "#/lib/orpc-client";
 import { setting } from "#/config";
 import { useAutoAction } from "#/features/batch-processor/store/batch-processor.store";
+import { orpc } from "#/lib/orpc-client";
 
 /**
  * Download Directory to Material Directory Component
@@ -35,28 +39,33 @@ export const COM_下载目录移动到素材目录 = () => {
 	});
 
 	return (
-		<form
-			onSubmit={(e) => {
-				e.preventDefault();
-				e.stopPropagation();
-				form.handleSubmit();
-			}}
-			className="item-box"
-		>
-			<h2 className="col-span-12">移动素材到素材文件夹</h2>
-			<form.AppField name="shopName">
-				{(field) => {
-					return <field.SelectField col={2} label="店铺选择" options={setting.shopList} />;
+		<Paper sx={{ p: 3 }}>
+			<Box
+				component="form"
+				onSubmit={(e) => {
+					e.preventDefault();
+					e.stopPropagation();
+					void form.handleSubmit();
 				}}
-			</form.AppField>
+			>
+				<Grid container spacing={2}>
+					<Grid size={12}>
+						<Typography variant="h6">移动素材到素材文件夹</Typography>
+					</Grid>
 
-			<form.AppField name="oriPath">{(field) => <field.TextField col={5} label="下载文件夹" />}</form.AppField>
+					<form.AppField name="shopName">
+						{(field) => <field.SelectField col={2} label="店铺选择" options={setting.shopList} />}
+					</form.AppField>
 
-			<form.AppField name="dstPath">{(field) => <field.TextField col={5} label="素材文件夹" />}</form.AppField>
+					<form.AppField name="oriPath">{(field) => <field.TextField col={5} label="下载文件夹" />}</form.AppField>
 
-			<form.AppForm>
-				<form.SubmitButtonField label="自动批处理" />
-			</form.AppForm>
-		</form>
+					<form.AppField name="dstPath">{(field) => <field.TextField col={5} label="素材文件夹" />}</form.AppField>
+
+					<form.AppForm>
+						<form.SubmitButtonField label="自动批处理" />
+					</form.AppForm>
+				</Grid>
+			</Box>
+		</Paper>
 	);
 };

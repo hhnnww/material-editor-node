@@ -1,44 +1,23 @@
-import { boolean, foreignKey, integer, pgTable, serial, text, timestamp } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
-export const materials = pgTable(
-	"materials",
-	{
-		id: serial().primaryKey(),
-
-		url: text("url").notNull().unique(),
-		image: text("image").notNull().unique(),
-		site_id: integer("site_id").references(() => site_name.id),
-		shop_id: integer("shop_id").references(() => shop_name.id),
-		state: boolean().notNull().default(false),
-		createdAt: timestamp("created_at").defaultNow(),
-	},
-	(table) => [
-		// 定义外键约束
-		foreignKey({
-			columns: [table.site_id],
-			foreignColumns: [site_name.id],
-			name: "materials_site_id_fk",
-		}),
-		foreignKey({
-			columns: [table.shop_id],
-			foreignColumns: [shop_name.id],
-			name: "materials_shop_id_fk",
-		}),
-	],
-);
-
-export const shop_name = pgTable("shop_name", {
-	id: serial().primaryKey(),
-	name: text("name").notNull().unique(),
-
-	createdAt: timestamp("created_at").defaultNow(),
+export const adLayerNames = sqliteTable("ad_layer_names", {
+	id: integer("id").primaryKey({ autoIncrement: true }),
+	name: text("name").notNull(),
+	normalizedName: text("normalized_name").notNull().unique(),
+	enabled: integer("enabled", { mode: "boolean" }).notNull().default(true),
+	createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+	updatedAt: text("updated_at").notNull().default(sql`CURRENT_TIMESTAMP`),
 });
 
-export const site_name = pgTable("site_name", {
-	id: serial().primaryKey(),
-	name: text("name").notNull().unique(),
-	url: text("url").notNull().unique(),
-	desc: text("desc").notNull().default(""),
-
-	createdAt: timestamp("created_at").defaultNow(),
+export const adTextReplacements = sqliteTable("ad_text_replacements", {
+	id: integer("id").primaryKey({ autoIncrement: true }),
+	ori: text("ori").notNull().unique(),
+	dst: text("dst").notNull(),
+	enabled: integer("enabled", { mode: "boolean" }).notNull().default(true),
+	createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+	updatedAt: text("updated_at").notNull().default(sql`CURRENT_TIMESTAMP`),
 });
+
+export type AdLayerNameRow = typeof adLayerNames.$inferSelect;
+export type AdTextReplacementRow = typeof adTextReplacements.$inferSelect;

@@ -1,12 +1,22 @@
-import { CancelCircleIcon, CheckmarkCircle02Icon, ImageDelete02Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
+import CheckCircleOutlineRoundedIcon from "@mui/icons-material/CheckCircleOutlineRounded";
+import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
+import HighlightOffRoundedIcon from "@mui/icons-material/HighlightOffRounded";
+import Button from "@mui/material/Button";
+import ButtonGroup from "@mui/material/ButtonGroup";
+import Card from "@mui/material/Card";
+import CardActionArea from "@mui/material/CardActionArea";
+import CardActions from "@mui/material/CardActions";
+import CardContent from "@mui/material/CardContent";
+import CardMedia from "@mui/material/CardMedia";
+import Grid from "@mui/material/Grid";
+import Paper from "@mui/material/Paper";
+import Typography from "@mui/material/Typography";
 import { useMutation } from "@tanstack/react-query";
-import { Button } from "#/components/arc/button/button";
 import { withForm } from "#/components/form/create-form";
-import { orpc } from "#/lib/orpc-client";
 import { useLoadRootPathMutation } from "#/features/material-editor/hooks/use-load-material-path";
-import { useMafStore } from "#/features/material-editor/store/material-editor.store";
 import { maf_制作首图_表单参数 } from "#/features/material-editor/schemas/cover-form.schema";
+import { useMafStore } from "#/features/material-editor/store/material-editor.store";
+import { orpc } from "#/lib/orpc-client";
 
 export const MAF_预览图列表 = withForm({
 	...maf_制作首图_表单参数,
@@ -26,82 +36,115 @@ export const MAF_预览图列表 = withForm({
 				},
 			}),
 		);
+
 		return (
-			<div className="item-box items-end">
-				<h2 className="col-span-12">预览图列表</h2>
-				<div className="col-span-12 flex gap-2">
-					<Button
-						variant="secondary"
-						onClick={() => {
-							const currentImages = form.getFieldValue("imageList") || [];
-							previewImageList?.forEach((item) => {
-								const exists = currentImages.some((selected: { imagePath: string }) => selected.imagePath === item.imagePath);
-								if (!exists) {
-									form.pushFieldValue("imageList", item);
-								}
-							});
-						}}
-					>
-						<HugeiconsIcon icon={CheckmarkCircle02Icon} size={16} strokeWidth={1.75} />
-						全选
-					</Button>
-					<Button
-						variant="secondary"
-						onClick={() => {
-							form.clearFieldValues("imageList");
-						}}
-					>
-						<HugeiconsIcon icon={CancelCircleIcon} size={16} strokeWidth={1.75} />
-						清空
-					</Button>
-				</div>
-				{previewImageList?.map((item) => {
-					return (
+			<Paper sx={{ p: 3 }}>
+				<Grid container spacing={2.5} sx={{ alignItems: "flex-end" }}>
+					<Grid size={12}>
+						<Typography variant="h6">预览图列表</Typography>
+					</Grid>
+
+					<Grid size={12}>
+						<ButtonGroup variant="outlined" aria-label="预览图列表操作">
+							<Button
+								startIcon={<CheckCircleOutlineRoundedIcon fontSize="small" />}
+								onClick={() => {
+									const currentImages = form.getFieldValue("imageList") || [];
+									previewImageList?.forEach((item) => {
+										const exists = currentImages.some(
+											(selected: { imagePath: string }) => selected.imagePath === item.imagePath,
+										);
+										if (!exists) {
+											form.pushFieldValue("imageList", item);
+										}
+									});
+								}}
+							>
+								全选
+							</Button>
+							<Button
+								startIcon={<HighlightOffRoundedIcon fontSize="small" />}
+								onClick={() => {
+									form.clearFieldValues("imageList");
+								}}
+							>
+								清空
+							</Button>
+						</ButtonGroup>
+					</Grid>
+
+					{previewImageList?.map((item) => (
 						<form.Subscribe selector={(state) => state.values.imageList} key={item.imagePath}>
-							{(child) => (
-								<div className="col-span-2 flex flex-col items-start gap-2">
-									<button
-										type="button"
-										className=""
-										onClick={() => {
-											if (child.findIndex((selected: { imagePath: string }) => selected.imagePath === item.imagePath) !== -1) {
-												form.removeFieldValue(
-													"imageList",
-													child.findIndex((selected: { imagePath: string }) => selected.imagePath === item.imagePath),
-												);
-											} else {
-												form.pushFieldValue("imageList", {
-													imagePath: item.imagePath,
-													height: item.height,
-													imageRatio: item.imageRatio,
-													width: item.width,
-												});
+							{(child) => {
+								const selectedIndex = child.findIndex(
+									(selected: { imagePath: string }) => selected.imagePath === item.imagePath,
+								);
+								const isSelected = selectedIndex !== -1;
+
+								return (
+									<Grid size={{ xs: 6, sm: 4, md: 2 }}>
+										<Card
+											sx={
+												isSelected
+													? { outline: "2px solid", outlineColor: "primary.main", outlineOffset: "4px" }
+													: undefined
 											}
-										}}
-									>
-										<img src={`/__local_disk_stream__/${item.thumbPath}?time=${Date.now()}`} alt={item.imagePath} className={`p-2 ${child.some((selected: { imagePath: string }) => selected.imagePath === item.imagePath) ? "bg-blue-500" : "bg-transparent"}`} />
-									</button>
-									<div className="">{item.materialName.toUpperCase()}</div>
-									<Button
-										variant="danger"
-										size="sm"
-										onClick={async () => {
-											const index = child.findIndex((selected) => selected.imagePath === item.imagePath);
-											if (index > -1) {
-												form.removeFieldValue("imageList", index);
-											}
-											return await deleImageMutation.mutateAsync([item.materialImagePath, item.imagePath, item.thumbPath]);
-										}}
-									>
-										<HugeiconsIcon icon={ImageDelete02Icon} size={16} strokeWidth={1.75} />
-										删除图片
-									</Button>
-								</div>
-							)}
+										>
+											<CardActionArea
+												onClick={() => {
+													if (isSelected) {
+														form.removeFieldValue("imageList", selectedIndex);
+													} else {
+														form.pushFieldValue("imageList", {
+															imagePath: item.imagePath,
+															height: item.height,
+															imageRatio: item.imageRatio,
+															width: item.width,
+														});
+													}
+												}}
+											>
+												<CardMedia
+													component="img"
+													image={`/__local_disk_stream__/${item.thumbPath}?time=${Date.now()}`}
+													alt={item.imagePath}
+												/>
+												<CardContent>
+													<Typography variant="caption" noWrap component="div">
+														{item.materialName.toUpperCase()}
+													</Typography>
+												</CardContent>
+											</CardActionArea>
+											<CardActions>
+												<Button
+													variant="outlined"
+													color="error"
+													size="small"
+													loading={deleImageMutation.isPending && deleImageMutation.variables?.includes(item.imagePath)}
+													loadingPosition="start"
+													startIcon={<DeleteOutlineRoundedIcon fontSize="small" />}
+													onClick={async () => {
+														if (selectedIndex > -1) {
+															form.removeFieldValue("imageList", selectedIndex);
+														}
+														return await deleImageMutation.mutateAsync([
+															item.materialImagePath,
+															item.imagePath,
+															item.thumbPath,
+														]);
+													}}
+												>
+													删除图片
+												</Button>
+											</CardActions>
+										</Card>
+									</Grid>
+								);
+							}}
 						</form.Subscribe>
-					);
-				})}
-			</div>
+					))}
+				</Grid>
+			</Paper>
 		);
 	},
 });

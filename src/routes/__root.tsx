@@ -1,7 +1,8 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { createRootRouteWithContext, HeadContent, Scripts } from "@tanstack/react-router";
-import { ToastStack, ToastStackProvider } from "#/components/arc/toast-stack/toast-stack";
-import appCss from "../styles.css?url";
+import type { ReactNode } from "react";
+import { MuiProvider } from "#/components/mui/mui-provider";
+import { ToastProvider } from "#/components/mui/toast-provider";
 
 interface MyRouterContext {
 	queryClient: QueryClient;
@@ -21,29 +22,22 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 				title: "素材编辑 NODE 1.0",
 			},
 		],
-		links: [
-			{
-				rel: "stylesheet",
-				href: appCss,
-			},
-		],
 	}),
 	shellComponent: RootDocument,
 	notFoundComponent: () => <>404</>,
 	errorComponent: () => <>Error</>,
 });
 
-function RootDocument({ children }: { children: React.ReactNode }) {
+function RootDocument({ children }: { children: ReactNode }) {
 	return (
-		<html lang="zh-CN" data-theme="dark" className="dark">
+		<html lang="zh-CN" suppressHydrationWarning>
 			<head>
 				<HeadContent />
 			</head>
 			<body>
-				<ToastStackProvider>
-					{children}
-					<ToastStack position="bottom-center" />
-				</ToastStackProvider>
+				<MuiProvider>
+					<ToastProvider>{children}</ToastProvider>
+				</MuiProvider>
 				<Scripts />
 			</body>
 		</html>

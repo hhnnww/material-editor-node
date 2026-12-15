@@ -5,6 +5,8 @@ const imageSuffixList = [".jpg", ".jpeg", ".png", ".gif"];
 const zipSuffixList = [".zip", ".rar", ".7z"];
 const materialSuffixList = [".psd", ".psb", ".ai", ".eps", ".ppt", ".pptx"];
 const thumbImageMaxWidth = 800;
+const psdExportMaxShortEdge = 1500;
+const psdExportMaxLongEdge = 6000;
 const adSuffixList = [".txt", ".pdf", ".docx", ".html", ".DS_Store", ".url", ".doc"];
 const stWidth = 2000;
 const stHeight = 2000;
@@ -38,6 +40,8 @@ export const setting = {
 	shopList,
 	imageSuffixList,
 	thumbImageMaxWidth,
+	psdExportMaxShortEdge,
+	psdExportMaxLongEdge,
 	zipSuffixList,
 	materialSuffixList,
 	adSuffixList,

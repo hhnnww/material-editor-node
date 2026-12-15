@@ -1,15 +1,52 @@
-import { Delete02Icon, FolderLinksIcon, LinkSquare02Icon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
+import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
+import ContentCopyRoundedIcon from "@mui/icons-material/ContentCopyRounded";
+import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
+import FolderOpenRoundedIcon from "@mui/icons-material/FolderOpenRounded";
+import OpenInNewRoundedIcon from "@mui/icons-material/OpenInNewRounded";
+import Avatar from "@mui/material/Avatar";
+import Button from "@mui/material/Button";
+import Chip from "@mui/material/Chip";
+import Divider from "@mui/material/Divider";
+import Link from "@mui/material/Link";
+import List from "@mui/material/List";
+import ListItem from "@mui/material/ListItem";
+import ListItemAvatar from "@mui/material/ListItemAvatar";
+import ListItemText from "@mui/material/ListItemText";
+import Paper from "@mui/material/Paper";
+import Stack from "@mui/material/Stack";
+import TextField from "@mui/material/TextField";
+import Typography from "@mui/material/Typography";
 import { useMutation } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
-import { Badge } from "#/components/arc/badge/badge";
-import { Button } from "#/components/arc/button/button";
-import { CopyButton } from "#/components/arc/copy-button/copy-button";
-import { EmptyState } from "#/components/arc/empty-state/empty-state";
-import { Textarea } from "#/components/arc/textarea/textarea";
-import { useToastStack } from "#/components/arc/toast-stack/toast-stack";
+import { Fragment, useMemo, useState } from "react";
+import { useToast } from "#/components/mui/toast-provider";
 import { orpc } from "#/lib/orpc-client";
 import { parseBaiduLinks } from "../utils/parse-baidu-links";
+
+function CopyUrlButton({ value }: { value: string }) {
+	const [copied, setCopied] = useState(false);
+
+	const handleCopy = async () => {
+		await navigator.clipboard.writeText(value);
+		setCopied(true);
+		window.setTimeout(() => {
+			setCopied(false);
+		}, 1500);
+	};
+
+	return (
+		<Button
+			variant="outlined"
+			size="small"
+			color={copied ? "success" : "primary"}
+			startIcon={copied ? <CheckRoundedIcon fontSize="small" /> : <ContentCopyRoundedIcon fontSize="small" />}
+			onClick={() => {
+				void handleCopy();
+			}}
+		>
+			{copied ? "已复制" : "复制"}
+		</Button>
+	);
+}
 
 /**
  * 百度网盘链接批量解析与打开页面
@@ -17,7 +54,7 @@ import { parseBaiduLinks } from "../utils/parse-baidu-links";
 export function BaiduLinksPage() {
 	const [rawText, setRawText] = useState("");
 	const [openedUrls, setOpenedUrls] = useState<Set<string>>(new Set());
-	const { toast } = useToastStack();
+	const { toast } = useToast();
 
 	const links = useMemo(() => parseBaiduLinks(rawText), [rawText]);
 
@@ -30,13 +67,13 @@ export function BaiduLinksPage() {
 					return next;
 				});
 				toast({
-					type: "success",
+					severity: "success",
 					title: `已在浏览器打开 ${res.openedCount} 个百度网盘链接`,
 				});
 			},
 			onError: (err) => {
 				toast({
-					type: "error",
+					severity: "error",
 					title: "批量打开失败",
 					description: err instanceof Error ? err.message : "请检查链接格式",
 				});
@@ -59,18 +96,24 @@ export function BaiduLinksPage() {
 	};
 
 	return (
-		<div className="flex flex-col gap-6 max-w-5xl">
-			<div className="flex flex-wrap items-center justify-between gap-4">
-				<div className="flex items-center gap-3">
-					<h1 className="text-xl font-normal">百度网盘链接提取</h1>
-					<Badge tone={links.length > 0 ? "info" : "neutral"}>{links.length} 个链接</Badge>
-				</div>
+		<Stack spacing={3}>
+			<Stack
+				direction="row"
+				spacing={2}
+				sx={{ flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", rowGap: 2 }}
+			>
+				<Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
+					<Typography variant="h5">百度网盘链接提取</Typography>
+					<Chip label={`${links.length} 个链接`} color={links.length > 0 ? "info" : "default"} size="small" />
+				</Stack>
 
-				<div className="flex items-center gap-2">
+				<Stack direction="row" spacing={1.5}>
 					<Button
-						variant="primary"
+						variant="contained"
 						disabled={links.length === 0}
 						loading={openAllMutation.isPending}
+						loadingPosition="start"
+						startIcon={<OpenInNewRoundedIcon fontSize="small" />}
 						onClick={() => {
 							openAllMutation.mutate({
 								urls: links.map((item) => item.url),
@@ -78,109 +121,106 @@ export function BaiduLinksPage() {
 							});
 						}}
 					>
-						<HugeiconsIcon icon={LinkSquare02Icon} size={16} strokeWidth={1.75} />
 						全部打开 ({links.length})
 					</Button>
-					<Button variant="secondary" disabled={!rawText} onClick={handleClear}>
-						<HugeiconsIcon icon={Delete02Icon} size={16} strokeWidth={1.75} />
+					<Button
+						variant="outlined"
+						disabled={!rawText}
+						startIcon={<DeleteOutlineRoundedIcon fontSize="small" />}
+						onClick={handleClear}
+					>
 						清空
 					</Button>
-				</div>
-			</div>
+				</Stack>
+			</Stack>
 
-			<Textarea
+			<TextField
 				label="粘贴聊天记录或发货文本"
-				description="自动提取所有 pan.baidu.com 链接与提取码，自动忽略淘宝等其他链接"
+				helperText="自动提取所有 pan.baidu.com 链接与提取码，自动忽略淘宝等其他链接"
 				placeholder="在此粘贴包含百度网盘链接的文本..."
+				multiline
 				rows={8}
+				fullWidth
 				value={rawText}
 				onChange={(e) => setRawText(e.target.value)}
 			/>
 
 			{links.length === 0 ? (
-				<EmptyState
-					icon={<HugeiconsIcon icon={FolderLinksIcon} size={22} strokeWidth={1.75} />}
-					title="暂无解析到的百度网盘链接"
-					description="将包含百度网盘分享地址的文本粘贴到上方输入框，链接会自动列出并支持点击打开或一键全部打开。"
-				/>
+				<Paper sx={{ p: 4 }}>
+					<Stack spacing={1.5} sx={{ alignItems: "center", textAlign: "center" }}>
+						<Avatar>
+							<FolderOpenRoundedIcon />
+						</Avatar>
+						<Typography variant="subtitle1">暂无解析到的百度网盘链接</Typography>
+						<Typography variant="body2" color="text.secondary">
+							将包含百度网盘分享地址的文本粘贴到上方输入框，链接会自动列出并支持点击打开或一键全部打开。
+						</Typography>
+					</Stack>
+				</Paper>
 			) : (
-				<div
-					className="flex flex-col divide-y overflow-hidden"
-					style={{
-						border: "1px solid var(--border)",
-						borderRadius: "var(--radius-panel)",
-						background: "var(--surface)",
-						borderColor: "var(--border)",
-					}}
-				>
-					{links.map((item, index) => {
-						const isOpened = openedUrls.has(item.url);
-						return (
-							<div
-								key={item.id}
-								className="flex flex-wrap items-center justify-between gap-4 px-4 py-3 transition-colors hover:bg-[var(--surface-muted)]"
-								style={{ borderColor: "var(--border-subtle)" }}
-							>
-								<div className="flex min-w-0 flex-1 items-center gap-3">
-									<span
-										className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs tabular-nums"
-										style={{
-											background: "var(--surface-muted)",
-											color: "var(--text-muted)",
-										}}
+				<Paper>
+					<List disablePadding>
+						{links.map((item, index) => {
+							const isOpened = openedUrls.has(item.url);
+							return (
+								<Fragment key={item.id}>
+									{index > 0 && <Divider />}
+									<ListItem
+										secondaryAction={
+											<Stack direction="row" spacing={1}>
+												<CopyUrlButton value={item.url} />
+												<Button
+													component="a"
+													href={item.url}
+													target="_blank"
+													rel="noopener noreferrer"
+													onClick={() => markOpened(item.url)}
+													variant="outlined"
+													size="small"
+													startIcon={<OpenInNewRoundedIcon fontSize="small" />}
+												>
+													打开
+												</Button>
+											</Stack>
+										}
 									>
-										{index + 1}
-									</span>
-
-									<div className="flex min-w-0 flex-1 flex-col gap-1">
-										<div className="flex flex-wrap items-center gap-2">
-											<span className="text-sm font-normal" style={{ color: "var(--foreground)" }}>
-												{item.title}
-											</span>
-											{item.pwd && (
-												<Badge tone="neutral" size="sm">
-													提取码 {item.pwd}
-												</Badge>
-											)}
-											{isOpened && (
-												<Badge tone="success" size="sm">
-													已打开
-												</Badge>
-											)}
-										</div>
-										<a
-											href={item.url}
-											target="_blank"
-											rel="noopener noreferrer"
-											onClick={() => markOpened(item.url)}
-											className="truncate text-xs underline-offset-4 hover:underline"
-											style={{ color: "var(--text-secondary)" }}
-										>
-											{item.url}
-										</a>
-									</div>
-								</div>
-
-								<div className="flex shrink-0 items-center gap-2">
-									<CopyButton value={item.url} label="复制" />
-									<a
-										href={item.url}
-										target="_blank"
-										rel="noopener noreferrer"
-										onClick={() => markOpened(item.url)}
-										className="inline-flex"
-									>
-										<Button variant="secondary" size="sm" type="button">
-											<HugeiconsIcon icon={LinkSquare02Icon} size={15} strokeWidth={1.75} />
-											打开
-										</Button>
-									</a>
-								</div>
-							</div>
-						);
-					})}
-				</div>
+										<ListItemAvatar>
+											<Avatar>{index + 1}</Avatar>
+										</ListItemAvatar>
+										<ListItemText
+											primary={
+												<Stack direction="row" spacing={1} sx={{ flexWrap: "wrap", alignItems: "center" }}>
+													<Typography variant="body2" component="span">
+														{item.title}
+													</Typography>
+													{item.pwd && <Chip label={`提取码 ${item.pwd}`} size="small" />}
+													{isOpened && <Chip label="已打开" size="small" color="success" />}
+												</Stack>
+											}
+											secondary={
+												<Link
+													href={item.url}
+													target="_blank"
+													rel="noopener noreferrer"
+													underline="hover"
+													onClick={() => markOpened(item.url)}
+												>
+													{item.url}
+												</Link>
+											}
+											slotProps={{
+												secondary: {
+													noWrap: true,
+												},
+											}}
+										/>
+									</ListItem>
+								</Fragment>
+							);
+						})}
+					</List>
+				</Paper>
 			)}
-		</div>
+		</Stack>
 	);
 }

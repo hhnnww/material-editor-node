@@ -1,17 +1,38 @@
 {
   "skills": {
-    "hugeicons": {
-      "commit": "2ecd7f44418c84c75d9d21b4d08a91c6f8b8bf4c",
-      "computedHash": "05e27bb0e949b56e1076448a38127d0cd4a2ab1210da67dfa683b3ea1875fc61",
-      "skillPath": "skills/hugeicons/SKILL.md",
-      "source": "hugeicons/hugeicons",
+    "material-ui-nextjs": {
+      "commit": "18d0d93883e52ef6ce731b00105ef40b811315a2",
+      "computedHash": "d1f0ae44e063b64db0823fc075205708afc5d6b1569c8bf7212e97bd969082d3",
+      "skillPath": "skills/material-ui-nextjs/SKILL.md",
+      "source": "mui/material-ui",
       "sourceType": "github"
     },
-    "hugeicons-migrate": {
-      "commit": "2ecd7f44418c84c75d9d21b4d08a91c6f8b8bf4c",
-      "computedHash": "fc4bebe1484db684462e5afa111ef8f362b719eaeeb9f40aa6dda69473188ab9",
-      "skillPath": "skills/hugeicons-migrate/SKILL.md",
-      "source": "hugeicons/hugeicons",
+    "material-ui-review": {
+      "commit": "18d0d93883e52ef6ce731b00105ef40b811315a2",
+      "computedHash": "055af66fbf87098d65acbc602ec6dc5c9908e9ac6409bd7f89f78944fd2d14a3",
+      "skillPath": ".agents/skills/material-ui-review/SKILL.md",
+      "source": "mui/material-ui",
+      "sourceType": "github"
+    },
+    "material-ui-styling": {
+      "commit": "18d0d93883e52ef6ce731b00105ef40b811315a2",
+      "computedHash": "de001e8b94d49dc4e733fecbaf48dd0755821d04821326a9c069af29df5b0495",
+      "skillPath": "skills/material-ui-styling/SKILL.md",
+      "source": "mui/material-ui",
+      "sourceType": "github"
+    },
+    "material-ui-tailwind": {
+      "commit": "18d0d93883e52ef6ce731b00105ef40b811315a2",
+      "computedHash": "048fe2035ac315249fbbe70df1fbcf1c16234efd66a52d17e46942b483efad4d",
+      "skillPath": "skills/material-ui-tailwind/SKILL.md",
+      "source": "mui/material-ui",
+      "sourceType": "github"
+    },
+    "material-ui-theming": {
+      "commit": "18d0d93883e52ef6ce731b00105ef40b811315a2",
+      "computedHash": "b3180bb67516fd055dc1c53536e95ee14f16e73bf400e5d08ceddacff3dff3c1",
+      "skillPath": "skills/material-ui-theming/SKILL.md",
+      "source": "mui/material-ui",
       "sourceType": "github"
     }
   },

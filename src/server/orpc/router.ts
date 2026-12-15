@@ -1,3 +1,4 @@
+import { adRulesRouter } from "./procedures/ad-rules";
 import { baiduOpenLinks } from "./procedures/baidu-open-links";
 import { orpcGetAllDirectoryList } from "./procedures/batch-list-directories";
 import { orpcMaterialAutoMake } from "./procedures/batch-move-downloads";
@@ -7,7 +8,6 @@ import { ORPC_制作详情 } from "./procedures/detail-generate";
 import { ORPC_文件夹操作 } from "./procedures/folder-execute";
 import { ORPC_删除文件 } from "./procedures/material-delete-files";
 import { ORPC_加载素材 } from "./procedures/material-load";
-import { orpcMaterialScrpy } from "./procedures/scraper-download";
 
 /**
  * 按业务领域分组的 oRPC 根路由
@@ -31,12 +31,10 @@ export const appRouter = {
 		moveDownloads: orpcMaterialAutoMake,
 		listDirectories: orpcGetAllDirectoryList,
 	},
-	scraper: {
-		download: orpcMaterialScrpy,
-	},
 	baidu: {
 		openLinks: baiduOpenLinks,
 	},
+	adRules: adRulesRouter,
 };
 
 export type AppRouter = typeof appRouter;

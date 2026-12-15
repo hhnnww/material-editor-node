@@ -1,4 +1,3 @@
-import tailwindcss from "@tailwindcss/vite";
 import { devtools } from "@tanstack/devtools-vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
@@ -8,14 +7,14 @@ import { vitePluginLocalImage } from "#/lib/vite-plugin-local-image";
 
 const config = defineConfig({
 	optimizeDeps: {
-		exclude: ["winax", "@resvg/resvg-js"],
+		exclude: ["winax", "@resvg/resvg-js", "@libsql/client"],
 	},
 	ssr: {
-		external: ["winax", "@resvg/resvg-js"],
+		external: ["winax", "@resvg/resvg-js", "@libsql/client"],
 	},
 	build: {
 		rolldownOptions: {
-			external: ["winax"],
+			external: ["winax", "@libsql/client"],
 		},
 	},
 	resolve: { tsconfigPaths: true },
@@ -25,7 +24,6 @@ const config = defineConfig({
 		nitro({
 			rollupConfig: { external: [/^@sentry\//] },
 		}),
-		tailwindcss(),
 		tanstackStart(),
 		viteReact(),
 	],

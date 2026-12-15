@@ -13,6 +13,7 @@ import { Route as LayoutRouteRouteImport } from './routes/_layout/route'
 import { Route as LayoutIndexRouteImport } from './routes/_layout.index'
 import { Route as LayoutAuto_actionRouteRouteImport } from './routes/_layout.auto_action/route'
 import { Route as ApiSplatRouteImport } from './routes/api.$'
+import { Route as LayoutAd_layersIndexRouteImport } from './routes/_layout.ad_layers/index'
 import { Route as LayoutAuto_actionIndexRouteImport } from './routes/_layout.auto_action/index'
 import { Route as LayoutBaidu_linksIndexRouteImport } from './routes/_layout.baidu_links/index'
 import { Route as LayoutMafIndexRouteImport } from './routes/_layout.maf/index'
@@ -36,6 +37,11 @@ const ApiSplatRoute = ApiSplatRouteImport.update({
   id: '/api/$',
   path: '/api/$',
   getParentRoute: () => rootRouteImport,
+} as any)
+const LayoutAd_layersIndexRoute = LayoutAd_layersIndexRouteImport.update({
+  id: '/ad_layers/',
+  path: '/ad_layers/',
+  getParentRoute: () => LayoutRouteRoute,
 } as any)
 const LayoutAuto_actionIndexRoute = LayoutAuto_actionIndexRouteImport.update({
   id: '/',
@@ -63,6 +69,7 @@ export interface FileRoutesByFullPath {
   '/auto_action': typeof LayoutAuto_actionRouteRouteWithChildren
   '/api/$': typeof ApiSplatRoute
   '/api/rpc/$': typeof ApiRpcSplatRoute
+  '/ad_layers/': typeof LayoutAd_layersIndexRoute
   '/auto_action/': typeof LayoutAuto_actionIndexRoute
   '/baidu_links/': typeof LayoutBaidu_linksIndexRoute
   '/maf/': typeof LayoutMafIndexRoute
@@ -71,6 +78,7 @@ export interface FileRoutesByTo {
   '/api/$': typeof ApiSplatRoute
   '/': typeof LayoutIndexRoute
   '/api/rpc/$': typeof ApiRpcSplatRoute
+  '/ad_layers': typeof LayoutAd_layersIndexRoute
   '/auto_action': typeof LayoutAuto_actionIndexRoute
   '/baidu_links': typeof LayoutBaidu_linksIndexRoute
   '/maf': typeof LayoutMafIndexRoute
@@ -82,6 +90,7 @@ export interface FileRoutesById {
   '/api/$': typeof ApiSplatRoute
   '/_layout/': typeof LayoutIndexRoute
   '/api/rpc/$': typeof ApiRpcSplatRoute
+  '/_layout/ad_layers/': typeof LayoutAd_layersIndexRoute
   '/_layout/auto_action/': typeof LayoutAuto_actionIndexRoute
   '/_layout/baidu_links/': typeof LayoutBaidu_linksIndexRoute
   '/_layout/maf/': typeof LayoutMafIndexRoute
@@ -93,11 +102,19 @@ export interface FileRouteTypes {
     | '/auto_action'
     | '/api/$'
     | '/api/rpc/$'
+    | '/ad_layers/'
     | '/auto_action/'
     | '/baidu_links/'
     | '/maf/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/api/$' | '/' | '/api/rpc/$' | '/auto_action' | '/baidu_links' | '/maf'
+  to:
+    | '/api/$'
+    | '/'
+    | '/api/rpc/$'
+    | '/ad_layers'
+    | '/auto_action'
+    | '/baidu_links'
+    | '/maf'
   id:
     | '__root__'
     | '/_layout'
@@ -105,6 +122,7 @@ export interface FileRouteTypes {
     | '/api/$'
     | '/_layout/'
     | '/api/rpc/$'
+    | '/_layout/ad_layers/'
     | '/_layout/auto_action/'
     | '/_layout/baidu_links/'
     | '/_layout/maf/'
@@ -145,6 +163,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/$'
       preLoaderRoute: typeof ApiSplatRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_layout/ad_layers/': {
+      id: '/_layout/ad_layers/'
+      path: '/ad_layers'
+      fullPath: '/ad_layers/'
+      preLoaderRoute: typeof LayoutAd_layersIndexRouteImport
+      parentRoute: typeof LayoutRouteRoute
     }
     '/_layout/auto_action/': {
       id: '/_layout/auto_action/'
@@ -194,6 +219,7 @@ const LayoutAuto_actionRouteRouteWithChildren =
 interface LayoutRouteRouteChildren {
   LayoutAuto_actionRouteRoute: typeof LayoutAuto_actionRouteRouteWithChildren
   LayoutIndexRoute: typeof LayoutIndexRoute
+  LayoutAd_layersIndexRoute: typeof LayoutAd_layersIndexRoute
   LayoutBaidu_linksIndexRoute: typeof LayoutBaidu_linksIndexRoute
   LayoutMafIndexRoute: typeof LayoutMafIndexRoute
 }
@@ -201,6 +227,7 @@ interface LayoutRouteRouteChildren {
 const LayoutRouteRouteChildren: LayoutRouteRouteChildren = {
   LayoutAuto_actionRouteRoute: LayoutAuto_actionRouteRouteWithChildren,
   LayoutIndexRoute: LayoutIndexRoute,
+  LayoutAd_layersIndexRoute: LayoutAd_layersIndexRoute,
   LayoutBaidu_linksIndexRoute: LayoutBaidu_linksIndexRoute,
   LayoutMafIndexRoute: LayoutMafIndexRoute,
 }

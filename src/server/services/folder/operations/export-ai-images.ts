@@ -2,9 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 import winax from "winax";
 import { setting } from "#/config";
+import { getActiveAdLayerNames } from "#/server/services/ad-rules/ad-rules.service";
 import { FUN_递归遍历文件夹 } from "#/server/services/folder/utils/walk-directory";
 
-export function FUN_AI导出图片(materialPath: string, insertAd: boolean) {
+export async function FUN_AI导出图片(materialPath: string, insertAd: boolean) {
 	/**
 	 * 使用winax把ai和eps导出jpg图片
 	 * 分别导出源文件中的多个画板
@@ -14,6 +15,9 @@ export function FUN_AI导出图片(materialPath: string, insertAd: boolean) {
 	const imageFileList = FUN_递归遍历文件夹(materialPath, setting.imageSuffixList);
 
 	if (aiEpsFileList.length === 0) return;
+
+	const activeAdLayerNames = await getActiveAdLayerNames();
+	const adLayerNameSet = new Set(activeAdLayerNames.map((name) => name.trim().toLowerCase()));
 
 	try {
 		const app = new winax.Object("Illustrator.Application");
@@ -51,9 +55,8 @@ export function FUN_AI导出图片(materialPath: string, insertAd: boolean) {
 				}
 
 				// 获取第一个图层，如果名字匹配则隐藏
-				const adlayerNames = setting.adlayerNames;
 				const firstLayer = doc.Layers.Item(1);
-				if (firstLayer && adlayerNames.includes(firstLayer.Name)) {
+				if (firstLayer && adLayerNameSet.has(String(firstLayer.Name).trim().toLowerCase())) {
 					firstLayer.Visible = false;
 				}
 
