@@ -5,6 +5,7 @@ import path from "node:path";
 import sharp, { type OverlayOptions } from "sharp";
 import winax from "winax";
 
+import { FUN_判断源文件是否有素材图 } from "#/server/services/folder/utils/has-source-preview";
 import { FUN_递归遍历文件夹 } from "#/server/services/folder/utils/walk-directory";
 
 const MAX_EXPORT_SLIDES = 7;
@@ -691,12 +692,10 @@ export async function FUN_PPT导出图片(materialPath: string) {
 		return;
 	}
 
-	// 过滤掉已存在同名预览图的 PPT
+	// 过滤掉已存在预览图的 PPT
 	const pendingPptList = pptFileList.filter((pptPath) => {
-		const pptDir = path.dirname(pptPath);
 		const pptStem = path.basename(pptPath, path.extname(pptPath));
-		const finalImagePath = path.join(pptDir, `${pptStem}.jpg`);
-		if (fs.existsSync(finalImagePath)) {
+		if (FUN_判断源文件是否有素材图({ materialFile: pptPath })) {
 			console.log(`跳过已存在预览图的 PPT: ${pptStem}`);
 			return false;
 		}

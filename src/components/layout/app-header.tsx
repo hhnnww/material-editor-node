@@ -1,8 +1,8 @@
-import AutoFixHighRoundedIcon from "@mui/icons-material/AutoFixHighRounded";
-import CollectionsRoundedIcon from "@mui/icons-material/CollectionsRounded";
-import HomeRoundedIcon from "@mui/icons-material/HomeRounded";
-import LayersClearRoundedIcon from "@mui/icons-material/LayersClearRounded";
-import LinkRoundedIcon from "@mui/icons-material/LinkRounded";
+import AutoFixHighOutlinedIcon from "@mui/icons-material/AutoFixHighOutlined";
+import CollectionsOutlinedIcon from "@mui/icons-material/CollectionsOutlined";
+import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
+import LayersClearOutlinedIcon from "@mui/icons-material/LayersClearOutlined";
+import LinkOutlinedIcon from "@mui/icons-material/LinkOutlined";
 import Paper from "@mui/material/Paper";
 import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
@@ -15,27 +15,27 @@ const HEADER_OPTIONS: { value: NavPath; label: string; icon: ReactElement }[] = 
 	{
 		value: "/",
 		label: "首页",
-		icon: <HomeRoundedIcon fontSize="small" />,
+		icon: <HomeOutlinedIcon fontSize="small" />,
 	},
 	{
 		value: "/maf",
 		label: "素材编辑",
-		icon: <CollectionsRoundedIcon fontSize="small" />,
+		icon: <CollectionsOutlinedIcon fontSize="small" />,
 	},
 	{
 		value: "/auto_action",
 		label: "批处理",
-		icon: <AutoFixHighRoundedIcon fontSize="small" />,
+		icon: <AutoFixHighOutlinedIcon fontSize="small" />,
 	},
 	{
 		value: "/baidu_links",
 		label: "网盘链接",
-		icon: <LinkRoundedIcon fontSize="small" />,
+		icon: <LinkOutlinedIcon fontSize="small" />,
 	},
 	{
 		value: "/ad_layers",
 		label: "广告图层管理",
-		icon: <LayersClearRoundedIcon fontSize="small" />,
+		icon: <LayersClearOutlinedIcon fontSize="small" />,
 	},
 ];
 

@@ -6,6 +6,7 @@ import { getActiveAdLayerNames, getActiveAdTextReplacements } from "#/server/ser
 import { buildCleanPsdAdJsx } from "#/server/services/folder/photoshop/build-clean-ad-jsx";
 import { FUN_当前PSD导出PNG } from "#/server/services/folder/photoshop/export-current-psd-png";
 import { FUN_PSD_插入广告, resolveShopQrPath } from "#/server/services/folder/photoshop/insert-psd-ad";
+import { TerminalProgress, yieldEventLoop } from "#/server/services/folder/utils/terminal-progress";
 import { FUN_递归遍历文件夹 } from "#/server/services/folder/utils/walk-directory";
 
 function hasPreviewImageCached(
@@ -39,15 +40,15 @@ export async function FUN_PSD_删除广告_导出图片(materialPath: string, sh
 
 	const imageSuffixSet = new Set(setting.imageSuffixList.map((s) => s.toLowerCase()));
 	const dirImageStemsCache = new Map<string, string[]>();
-	const pendingPsdFiles = psdFileList.filter((psdPath) => {
-		const isExist = hasPreviewImageCached(psdPath, dirImageStemsCache, imageSuffixSet);
-		if (isExist) {
-			console.log(`跳过已存在图片的PSD: ${psdPath}`);
-		}
-		return !isExist;
-	});
+	const pendingPsdFiles = psdFileList.filter(
+		(psdPath) => !hasPreviewImageCached(psdPath, dirImageStemsCache, imageSuffixSet),
+	);
+	const skipped = psdFileList.length - pendingPsdFiles.length;
 
-	if (pendingPsdFiles.length === 0) return;
+	if (pendingPsdFiles.length === 0) {
+		console.log(`[PSD删除广告_导出图片] 所有 ${psdFileList.length} 个 PSD 文件均已存在预览图，无需处理`);
+		return;
+	}
 
 	const [activeAdLayerNames, activeTextReplacements] = await Promise.all([
 		getActiveAdLayerNames(),
@@ -60,40 +61,31 @@ export async function FUN_PSD_删除广告_导出图片(materialPath: string, sh
 		const app = new winax.Object("Photoshop.Application");
 		app.DisplayDialogs = 3;
 
-		for (let i = 0; i < pendingPsdFiles.length; i++) {
-			const psdPath = pendingPsdFiles[i];
-			const totalStart = Date.now();
+		const progress = new TerminalProgress({
+			label: "PSD删除广告_导出图片",
+			total: pendingPsdFiles.length,
+			skipped,
+		});
 
-			try {
-				console.log(`[${i + 1}/${pendingPsdFiles.length}] 正在处理 PSD: ${psdPath}`);
-
-				const openStart = Date.now();
-				const doc = app.Open(psdPath);
-				const openMs = Date.now() - openStart;
-
-				const cleanStart = Date.now();
-				const cleanResultRaw = String(app.DoJavaScript(cleanScript) ?? "");
-				const cleanMs = Date.now() - cleanStart;
-
-				const exportStart = Date.now();
-				FUN_当前PSD导出PNG({ materialPath: psdPath, app });
-				const exportMs = Date.now() - exportStart;
-
-				const adStart = Date.now();
-				FUN_PSD_插入广告(shopName, { app, qrPath });
-				const adMs = Date.now() - adStart;
-
-				const closeStart = Date.now();
-				doc.Close(1);
-				const closeMs = Date.now() - closeStart;
-
-				const totalMs = Date.now() - totalStart;
-				console.log(
-					`完成 PSD (${totalMs}ms) [打开:${openMs}ms | 清理:${cleanMs}ms ${cleanResultRaw} | 导出:${exportMs}ms | 插广告:${adMs}ms | 保存:${closeMs}ms]`,
-				);
-			} catch (err) {
-				console.error(`导出单个PSD失败: ${psdPath}`, err);
+		try {
+			for (const psdPath of pendingPsdFiles) {
+				progress.startItem(psdPath);
+				await yieldEventLoop();
+				try {
+					const doc = app.Open(psdPath);
+					app.DoJavaScript(cleanScript);
+					FUN_当前PSD导出PNG({ materialPath: psdPath, app });
+					FUN_PSD_插入广告(shopName, { app, qrPath });
+					doc.Close(1);
+					progress.tick(true);
+				} catch (err) {
+					progress.logError(`导出单个PSD失败: ${psdPath}`, err);
+					progress.tick(false);
+				}
+				await yieldEventLoop();
 			}
+		} finally {
+			progress.finish();
 		}
 	} catch (error) {
 		console.error("调用 Photoshop 导出失败，请确保已安装 Photoshop 且 winax 配置正确", error);

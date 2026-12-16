@@ -7,10 +7,10 @@ import { vitePluginLocalImage } from "#/lib/vite-plugin-local-image";
 
 const config = defineConfig({
 	optimizeDeps: {
-		exclude: ["winax", "@resvg/resvg-js", "@libsql/client"],
+		exclude: ["winax", "@resvg/resvg-js", "@libsql/client", "zxing-wasm"],
 	},
 	ssr: {
-		external: ["winax", "@resvg/resvg-js", "@libsql/client"],
+		external: ["winax", "@resvg/resvg-js", "@libsql/client", "zxing-wasm"],
 	},
 	build: {
 		rolldownOptions: {

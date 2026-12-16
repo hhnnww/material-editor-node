@@ -1,3 +1,4 @@
+import WallpaperOutlinedIcon from "@mui/icons-material/WallpaperOutlined";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import Paper from "@mui/material/Paper";
@@ -34,7 +35,9 @@ export const MAF_制作首图_子表单_首图信息 = withForm({
 							{(field) => <field.NumberField label="栏数" col={2} min={1} max={20} step={1} />}
 						</form.AppField>
 						<form.AppField name="format">{(field) => <field.TextField label="格式" col={2} />}</form.AppField>
-						<form.AppField name="background">{(field) => <field.TextField label="背景颜色" col={2} />}</form.AppField>
+						<form.AppField name="background">
+							{(field) => <field.TextField label="背景颜色" col={2} prefix="#" />}
+						</form.AppField>
 						<form.AppField name="borderRadius">
 							{(field) => <field.NumberField label="小图圆角" col={2} min={0} max={100} step={5} />}
 						</form.AppField>
@@ -53,7 +56,7 @@ export const MAF_制作首图_子表单_首图信息 = withForm({
 							{(field) => <field.SelectField label="排序" options={setting.stImageOrderList} col={2} />}
 						</form.AppField>
 						<form.AppForm>
-							<form.SubmitButtonField label="制作首图" />
+							<form.SubmitButtonField label="制作首图" icon={<WallpaperOutlinedIcon fontSize="small" />} />
 						</form.AppForm>
 					</Grid>
 				</Box>

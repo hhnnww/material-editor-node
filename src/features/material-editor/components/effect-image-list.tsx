@@ -1,6 +1,6 @@
-import CheckCircleOutlineRoundedIcon from "@mui/icons-material/CheckCircleOutlineRounded";
-import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
-import HighlightOffRoundedIcon from "@mui/icons-material/HighlightOffRounded";
+import CheckCircleOutlineOutlinedIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
+import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+import HighlightOffOutlinedIcon from "@mui/icons-material/HighlightOffOutlined";
 import Button from "@mui/material/Button";
 import ButtonGroup from "@mui/material/ButtonGroup";
 import Card from "@mui/material/Card";
@@ -47,7 +47,7 @@ export const MAF_效果图列表 = withForm({
 					<Grid size={12}>
 						<ButtonGroup variant="outlined" aria-label="效果图列表操作">
 							<Button
-								startIcon={<CheckCircleOutlineRoundedIcon fontSize="small" />}
+								startIcon={<CheckCircleOutlineOutlinedIcon fontSize="small" />}
 								onClick={() => {
 									const currentImages = form.getFieldValue("imageList") || [];
 									effectImageList?.forEach((item) => {
@@ -63,7 +63,7 @@ export const MAF_效果图列表 = withForm({
 								全选
 							</Button>
 							<Button
-								startIcon={<HighlightOffRoundedIcon fontSize="small" />}
+								startIcon={<HighlightOffOutlinedIcon fontSize="small" />}
 								onClick={() => {
 									form.clearFieldValues("imageList");
 								}}
@@ -112,12 +112,12 @@ export const MAF_效果图列表 = withForm({
 											</CardActionArea>
 											<CardActions>
 												<Button
-													variant="outlined"
+													variant="text"
 													color="error"
 													size="small"
 													loading={deleImageMutation.isPending && deleImageMutation.variables?.includes(item.imagePath)}
 													loadingPosition="start"
-													startIcon={<DeleteOutlineRoundedIcon fontSize="small" />}
+													startIcon={<DeleteOutlineOutlinedIcon fontSize="small" />}
 													onClick={async () => {
 														if (selectedIndex > -1) {
 															form.removeFieldValue("imageList", selectedIndex);

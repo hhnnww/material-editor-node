@@ -1,4 +1,4 @@
-import TouchAppRoundedIcon from "@mui/icons-material/TouchAppRounded";
+import TouchAppOutlinedIcon from "@mui/icons-material/TouchAppOutlined";
 import Button from "@mui/material/Button";
 import Grid from "@mui/material/Grid";
 import type { ReactNode } from "react";
@@ -16,7 +16,7 @@ export function SubmitButtonField(props: { label: string; icon?: ReactNode }) {
 						loading={isSubmitting}
 						loadingPosition="start"
 						type="button"
-						startIcon={props.icon ?? <TouchAppRoundedIcon fontSize="small" />}
+						startIcon={props.icon ?? <TouchAppOutlinedIcon fontSize="small" />}
 						onClick={() => {
 							void form.handleSubmit();
 						}}

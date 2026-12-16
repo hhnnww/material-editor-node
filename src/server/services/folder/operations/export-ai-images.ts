@@ -1,8 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import winax from "winax";
-import { setting } from "#/config";
 import { getActiveAdLayerNames } from "#/server/services/ad-rules/ad-rules.service";
+import { FUN_判断源文件是否有素材图 } from "#/server/services/folder/utils/has-source-preview";
+import { TerminalProgress, yieldEventLoop } from "#/server/services/folder/utils/terminal-progress";
 import { FUN_递归遍历文件夹 } from "#/server/services/folder/utils/walk-directory";
 
 export async function FUN_AI导出图片(materialPath: string, insertAd: boolean) {
@@ -12,9 +13,17 @@ export async function FUN_AI导出图片(materialPath: string, insertAd: boolean
 	 * 最短边的长度设置为2000px
 	 */
 	const aiEpsFileList = FUN_递归遍历文件夹(materialPath, [".ai", ".eps"]);
-	const imageFileList = FUN_递归遍历文件夹(materialPath, setting.imageSuffixList);
 
 	if (aiEpsFileList.length === 0) return;
+
+	const pendingFiles = aiEpsFileList.filter((filePath) => !FUN_判断源文件是否有素材图({ materialFile: filePath }));
+	const skipped = aiEpsFileList.length - pendingFiles.length;
+	const label = insertAd ? "AI导出图片-插入广告" : "AI导出图片";
+
+	if (pendingFiles.length === 0) {
+		console.log(`[${label}] 所有 ${aiEpsFileList.length} 个 AI/EPS 文件均已存在预览图，无需处理`);
+		return;
+	}
 
 	const activeAdLayerNames = await getActiveAdLayerNames();
 	const adLayerNameSet = new Set(activeAdLayerNames.map((name) => name.trim().toLowerCase()));
@@ -25,28 +34,21 @@ export async function FUN_AI导出图片(materialPath: string, insertAd: boolean
 		// -1 = UserInteractionLevel.DISPLAY_NO_ALERTS
 		app.UserInteractionLevel = -1;
 
-		for (let index = 0; index < aiEpsFileList.length; index++) {
-			const filePath = aiEpsFileList[index];
-			try {
-				const fileDir = path.dirname(filePath);
-				const fileStem = path.basename(filePath, path.extname(filePath));
+		const progress = new TerminalProgress({
+			label,
+			total: pendingFiles.length,
+			skipped,
+		});
 
-				// 判断源文件对应的素材图是否存在：在同层文件夹且图片stem包含素材stem
-				const isExist = imageFileList.some((imgFile) => {
-					const imgDir = path.dirname(imgFile);
-					const imgStem = path.basename(imgFile, path.extname(imgFile));
-					return imgDir === fileDir && imgStem.includes(fileStem);
-				});
+		try {
+			for (const filePath of pendingFiles) {
+				progress.startItem(filePath);
+				await yieldEventLoop();
+				try {
+					const fileDir = path.dirname(filePath);
+					const fileStem = path.basename(filePath, path.extname(filePath));
 
-				if (isExist) {
-					console.log(`跳过已存在预览图的 AI/EPS: ${fileStem}`);
-					continue;
-				}
-
-				console.log(
-					`[${index + 1}/${aiEpsFileList.length}] 正在导出 AI/EPS: ${fileStem}`, // 正在导出 AI/EPS
-				);
-				const doc = app.Open(filePath);
+					const doc = app.Open(filePath);
 
 				// 检查颜色模式，如果是 CMYK (1) 则转换为 RGB (2)
 				// DocumentColorSpace: 1 = CMYK, 2 = RGB
@@ -110,7 +112,6 @@ export async function FUN_AI导出图片(materialPath: string, insertAd: boolean
 								const placedItem = adLayer.PlacedItems.Add();
 								placedItem.File = qrPath;
 								// 默认放在左上角，如果需要特定位置可在此调整 position
-								console.log(`已在 AI 中插入广告图层: ${qrStem}`);
 								break;
 							}
 						}
@@ -123,7 +124,6 @@ export async function FUN_AI导出图片(materialPath: string, insertAd: boolean
 					if (!fs.existsSync(aiPath)) {
 						const aiSaveOptions = new winax.Object("Illustrator.IllustratorSaveOptions");
 						doc.SaveAs(aiPath, aiSaveOptions);
-						console.log(`已将 EPS 另存为 AI: ${aiPath}`);
 					}
 					// 删除原 EPS 文件
 					fs.unlinkSync(filePath);
@@ -135,9 +135,15 @@ export async function FUN_AI导出图片(materialPath: string, insertAd: boolean
 					// 关闭文档，保存修改 (1 = SaveOptions.SAVECHANGES)
 					doc.Close(2);
 				}
-			} catch (err) {
-				console.error(`导出文件失败: ${filePath}`, err);
+				progress.tick(true);
+				} catch (err) {
+					progress.logError(`导出文件失败: ${filePath}`, err);
+					progress.tick(false);
+				}
+				await yieldEventLoop();
 			}
+		} finally {
+			progress.finish();
 		}
 	} catch (error) {
 		console.error("调用 Illustrator 导出失败，请确保已安装 Illustrator 且 winax 配置正确", error);

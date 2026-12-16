@@ -1,7 +1,7 @@
-import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
-import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
+import ArrowBackOutlinedIcon from "@mui/icons-material/ArrowBackOutlined";
+import ArrowForwardOutlinedIcon from "@mui/icons-material/ArrowForwardOutlined";
 import Button from "@mui/material/Button";
-import ButtonGroup from "@mui/material/ButtonGroup";
+import Stack from "@mui/material/Stack";
 import { useMafStore } from "#/features/material-editor/store/material-editor.store";
 
 export function MAF_上下文件夹(props: { handPath: (newPath: string) => void }) {
@@ -11,24 +11,26 @@ export function MAF_上下文件夹(props: { handPath: (newPath: string) => void
 	const nextLabel = `下一个文件夹 ${nav?.nextStem ?? ""}`.trim();
 
 	return (
-		<ButtonGroup variant="outlined" aria-label="文件夹导航" sx={{ flexWrap: "wrap" }}>
+		<Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: "wrap" }} aria-label="文件夹导航">
 			<Button
-				startIcon={<ArrowBackRoundedIcon fontSize="small" />}
+				variant="text"
+				startIcon={<ArrowBackOutlinedIcon fontSize="small" />}
 				disabled={!nav?.prevPath}
 				onClick={() => props.handPath(nav?.prevPath || "")}
 			>
 				{prevLabel}
 			</Button>
-			<Button disabled={!nav?.currentPath} onClick={() => props.handPath(nav?.currentPath || "")}>
+			<Button variant="text" disabled={!nav?.currentPath} onClick={() => props.handPath(nav?.currentPath || "")}>
 				{nav?.currentStem || "当前文件夹"}
 			</Button>
 			<Button
-				endIcon={<ArrowForwardRoundedIcon fontSize="small" />}
+				variant="text"
+				endIcon={<ArrowForwardOutlinedIcon fontSize="small" />}
 				disabled={!nav?.nextPath}
 				onClick={() => props.handPath(nav?.nextPath || "")}
 			>
 				{nextLabel}
 			</Button>
-		</ButtonGroup>
+		</Stack>
 	);
 }

@@ -1,5 +1,5 @@
-import HistoryRoundedIcon from "@mui/icons-material/HistoryRounded";
-import KeyboardArrowDownRoundedIcon from "@mui/icons-material/KeyboardArrowDownRounded";
+import HistoryOutlinedIcon from "@mui/icons-material/HistoryOutlined";
+import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Divider from "@mui/material/Divider";
@@ -61,8 +61,8 @@ export const MAF_路径输入子表单 = withForm({
 							<Button
 								fullWidth
 								variant="outlined"
-								startIcon={<HistoryRoundedIcon />}
-								endIcon={<KeyboardArrowDownRoundedIcon />}
+								startIcon={<HistoryOutlinedIcon />}
+								endIcon={<KeyboardArrowDownOutlinedIcon />}
 								onClick={(e) => setMenuAnchorEl(e.currentTarget)}
 							>
 								最近路径

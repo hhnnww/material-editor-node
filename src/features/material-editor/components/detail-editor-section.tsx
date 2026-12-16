@@ -1,3 +1,4 @@
+import ViewQuiltOutlinedIcon from "@mui/icons-material/ViewQuiltOutlined";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import Paper from "@mui/material/Paper";
@@ -116,7 +117,7 @@ export function MAF_制作详情() {
 					</form.AppField>
 
 					<form.AppForm>
-						<form.SubmitButtonField label="制作详情" />
+						<form.SubmitButtonField label="制作详情" icon={<ViewQuiltOutlinedIcon fontSize="small" />} />
 					</form.AppForm>
 				</Grid>
 			</Box>

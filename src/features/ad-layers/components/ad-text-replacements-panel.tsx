@@ -1,8 +1,8 @@
-import AddRoundedIcon from "@mui/icons-material/AddRounded";
-import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
-import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
-import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
-import EditRoundedIcon from "@mui/icons-material/EditRounded";
+import AddOutlinedIcon from "@mui/icons-material/AddOutlined";
+import CheckOutlinedIcon from "@mui/icons-material/CheckOutlined";
+import CloseOutlinedIcon from "@mui/icons-material/CloseOutlined";
+import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import {
 	Alert,
 	Button,
@@ -168,7 +168,7 @@ export function AdTextReplacementsPanel() {
 							variant="contained"
 							disabled={!ori.trim()}
 							loading={createMutation.isPending}
-							startIcon={<AddRoundedIcon fontSize="small" />}
+							startIcon={<AddOutlinedIcon fontSize="small" />}
 							onClick={handleAdd}
 							sx={{ flexShrink: 0 }}
 						>
@@ -271,10 +271,10 @@ export function AdTextReplacementsPanel() {
 														disabled={!editingOri.trim() || updateMutation.isPending}
 														onClick={() => saveEdit(row.id)}
 													>
-														<CheckRoundedIcon fontSize="small" />
+														<CheckOutlinedIcon fontSize="small" />
 													</IconButton>
 													<IconButton size="small" aria-label="取消" onClick={cancelEdit}>
-														<CloseRoundedIcon fontSize="small" />
+														<CloseOutlinedIcon fontSize="small" />
 													</IconButton>
 												</Stack>
 											) : (
@@ -284,7 +284,7 @@ export function AdTextReplacementsPanel() {
 														aria-label="编辑"
 														onClick={() => startEdit(row.id, row.ori, row.dst)}
 													>
-														<EditRoundedIcon fontSize="small" />
+														<EditOutlinedIcon fontSize="small" />
 													</IconButton>
 													<IconButton
 														size="small"
@@ -293,7 +293,7 @@ export function AdTextReplacementsPanel() {
 														disabled={deleteMutation.isPending}
 														onClick={() => deleteMutation.mutate({ id: row.id })}
 													>
-														<DeleteOutlineRoundedIcon fontSize="small" />
+														<DeleteOutlineOutlinedIcon fontSize="small" />
 													</IconButton>
 												</Stack>
 											)}

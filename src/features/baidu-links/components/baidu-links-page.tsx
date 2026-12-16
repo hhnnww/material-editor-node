@@ -1,8 +1,8 @@
-import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
-import ContentCopyRoundedIcon from "@mui/icons-material/ContentCopyRounded";
-import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
-import FolderOpenRoundedIcon from "@mui/icons-material/FolderOpenRounded";
-import OpenInNewRoundedIcon from "@mui/icons-material/OpenInNewRounded";
+import CheckOutlinedIcon from "@mui/icons-material/CheckOutlined";
+import ContentCopyOutlinedIcon from "@mui/icons-material/ContentCopyOutlined";
+import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+import FolderOpenOutlinedIcon from "@mui/icons-material/FolderOpenOutlined";
+import OpenInNewOutlinedIcon from "@mui/icons-material/OpenInNewOutlined";
 import Avatar from "@mui/material/Avatar";
 import Button from "@mui/material/Button";
 import Chip from "@mui/material/Chip";
@@ -38,7 +38,7 @@ function CopyUrlButton({ value }: { value: string }) {
 			variant="outlined"
 			size="small"
 			color={copied ? "success" : "primary"}
-			startIcon={copied ? <CheckRoundedIcon fontSize="small" /> : <ContentCopyRoundedIcon fontSize="small" />}
+			startIcon={copied ? <CheckOutlinedIcon fontSize="small" /> : <ContentCopyOutlinedIcon fontSize="small" />}
 			onClick={() => {
 				void handleCopy();
 			}}
@@ -113,7 +113,7 @@ export function BaiduLinksPage() {
 						disabled={links.length === 0}
 						loading={openAllMutation.isPending}
 						loadingPosition="start"
-						startIcon={<OpenInNewRoundedIcon fontSize="small" />}
+						startIcon={<OpenInNewOutlinedIcon fontSize="small" />}
 						onClick={() => {
 							openAllMutation.mutate({
 								urls: links.map((item) => item.url),
@@ -126,7 +126,7 @@ export function BaiduLinksPage() {
 					<Button
 						variant="outlined"
 						disabled={!rawText}
-						startIcon={<DeleteOutlineRoundedIcon fontSize="small" />}
+						startIcon={<DeleteOutlineOutlinedIcon fontSize="small" />}
 						onClick={handleClear}
 					>
 						清空
@@ -149,7 +149,7 @@ export function BaiduLinksPage() {
 				<Paper sx={{ p: 4 }}>
 					<Stack spacing={1.5} sx={{ alignItems: "center", textAlign: "center" }}>
 						<Avatar>
-							<FolderOpenRoundedIcon />
+							<FolderOpenOutlinedIcon />
 						</Avatar>
 						<Typography variant="subtitle1">暂无解析到的百度网盘链接</Typography>
 						<Typography variant="body2" color="text.secondary">
@@ -177,7 +177,7 @@ export function BaiduLinksPage() {
 													onClick={() => markOpened(item.url)}
 													variant="outlined"
 													size="small"
-													startIcon={<OpenInNewRoundedIcon fontSize="small" />}
+													startIcon={<OpenInNewOutlinedIcon fontSize="small" />}
 												>
 													打开
 												</Button>

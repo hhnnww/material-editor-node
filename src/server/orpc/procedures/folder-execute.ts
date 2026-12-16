@@ -10,11 +10,13 @@ import { FUN_享设计制作预览图 } from "#/server/services/folder/operation
 import { FUN_删除广告文件 } from "#/server/services/folder/operations/delete-ad-files";
 import { FUN_删除文件夹内所有图片 } from "#/server/services/folder/operations/delete-all-material-images";
 import { FUN_删除EPS文件 } from "#/server/services/folder/operations/delete-eps-files";
+import { FUN_删除没有预览图的PSD文件 } from "#/server/services/folder/operations/delete-psd-without-preview";
 import { FUN_AI导出图片 } from "#/server/services/folder/operations/export-ai-images";
 import { FUN_PPT导出图片 } from "#/server/services/folder/operations/export-pptx-images";
 import { FUN_PSD导出图片 } from "#/server/services/folder/operations/export-psd-images";
 import { unzipFiles } from "#/server/services/folder/operations/extract-zip";
 import { FUN_子目录移动到根目录 } from "#/server/services/folder/operations/flatten-subfolders-to-root";
+import { FUN_遮盖图片二维码 } from "#/server/services/folder/operations/mask-material-qrcodes";
 import { moveRootMaterialsToSubfolders } from "#/server/services/folder/operations/move-root-materials-to-subfolders";
 import { moveImagesToEffectFolder } from "#/server/services/folder/operations/move-to-effect-folder";
 import { FUN_移动到数字目录 } from "#/server/services/folder/operations/move-to-numbered-folder";
@@ -93,6 +95,9 @@ export const ORPC_文件夹操作 = os
 				break;
 			case "删除效果图":
 				FUN_删除文件夹内所有图片([folderStructure.effectPath, `${folderStructure.thumbPath}/效果图`]);
+				break;
+			case "删除没有预览图的PSD文件":
+				FUN_删除没有预览图的PSD文件(folderStructure.materialPath);
 				break;
 			case "PPT导出图片":
 				await FUN_PPT导出图片(folderStructure.materialPath);
@@ -184,6 +189,9 @@ export const ORPC_文件夹操作 = os
 				break;
 			case "裁剪PNG透明边框":
 				await FUN_裁剪PNG透明边框(folderStructure.materialPath);
+				break;
+			case "遮盖图片二维码":
+				await FUN_遮盖图片二维码(folderStructure.materialPath, folderStructure.effectPath, folderStructure.thumbPath);
 				break;
 		}
 

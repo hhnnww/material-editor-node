@@ -61,7 +61,8 @@
     "vinxi": "^0.5.11",
     "winax": "^3.6.9",
     "zod": "^4.3.6",
-    "zustand": "^5.0.13"
+    "zustand": "^5.0.13",
+    "zxing-wasm": "^3.1.9"
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.5",

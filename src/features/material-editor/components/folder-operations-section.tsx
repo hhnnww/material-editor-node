@@ -1,5 +1,4 @@
 import Button from "@mui/material/Button";
-import ButtonGroup from "@mui/material/ButtonGroup";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
@@ -53,41 +52,41 @@ export function MafFolderOperations() {
 			<Stack spacing={2}>
 				<Typography variant="h6">文件夹操作</Typography>
 
-				{MAFButtonList.map((items, index) => {
-					const isDangerRow = items.every((item) => item.confirm);
-					return (
-						<ButtonGroup
-							key={index.toString()}
-							variant="outlined"
-							color={isDangerRow ? "error" : "primary"}
-							aria-label={`文件夹操作组 ${index + 1}`}
-							sx={{ flexWrap: "wrap", rowGap: 1 }}
-						>
-							{items.map((item) => {
-								const isCurrentPending = mutation.isPending && form.getFieldValue("actionName") === item.name;
-								return (
-									<Button
-										key={item.name}
-										loading={isCurrentPending}
-										loadingPosition="start"
-										startIcon={item.icon}
-										onClick={async () => {
-											if (item.confirm && !confirm(`确定要 ${item.name}`)) {
-												return;
-											}
-											form.setFieldValue("actionName", item.name);
-											form.setFieldValue("shopName", store.shopName);
-											form.setFieldValue("rootPath", store.rootPath);
-											await form.handleSubmit();
-										}}
-									>
-										{item.name}
-									</Button>
-								);
-							})}
-						</ButtonGroup>
-					);
-				})}
+				{MAFButtonList.map((items, index) => (
+					<Stack
+						key={index.toString()}
+						direction="row"
+						useFlexGap
+						spacing={1}
+						sx={{ flexWrap: "wrap" }}
+						aria-label={`文件夹操作组 ${index + 1}`}
+					>
+						{items.map((item) => {
+							const isCurrentPending = mutation.isPending && form.getFieldValue("actionName") === item.name;
+							return (
+								<Button
+									key={item.name}
+									variant="text"
+									color={item.confirm ? "error" : "primary"}
+									loading={isCurrentPending}
+									loadingPosition="start"
+									startIcon={item.icon}
+									onClick={async () => {
+										if (item.confirm && !confirm(`确定要 ${item.name}`)) {
+											return;
+										}
+										form.setFieldValue("actionName", item.name);
+										form.setFieldValue("shopName", store.shopName);
+										form.setFieldValue("rootPath", store.rootPath);
+										await form.handleSubmit();
+									}}
+								>
+									{item.name}
+								</Button>
+							);
+						})}
+					</Stack>
+				))}
 			</Stack>
 		</Paper>
 	);

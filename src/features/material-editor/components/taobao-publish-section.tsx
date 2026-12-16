@@ -1,3 +1,4 @@
+import RocketLaunchOutlinedIcon from "@mui/icons-material/RocketLaunchOutlined";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import Paper from "@mui/material/Paper";
@@ -38,7 +39,7 @@ export function MafPublishToTaobao() {
 					</Grid>
 					<form.AppField name="title">{(field) => <field.TextField col={12} label="发布标题" />}</form.AppField>
 					<form.AppForm>
-						<form.SubmitButtonField label="发布到淘宝" />
+						<form.SubmitButtonField label="发布到淘宝" icon={<RocketLaunchOutlinedIcon fontSize="small" />} />
 					</form.AppForm>
 				</Grid>
 			</Box>

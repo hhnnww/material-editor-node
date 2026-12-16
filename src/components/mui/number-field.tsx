@@ -1,6 +1,6 @@
 import { NumberField as BaseNumberField } from "@base-ui/react/number-field";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
+import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDownOutlined";
+import KeyboardArrowUpOutlinedIcon from "@mui/icons-material/KeyboardArrowUpOutlined";
 import FormControl from "@mui/material/FormControl";
 import FormHelperText from "@mui/material/FormHelperText";
 import IconButton from "@mui/material/IconButton";
@@ -96,10 +96,10 @@ export function MuiNumberField({
 								}}
 							>
 								<BaseNumberField.Increment render={<IconButton size={size} aria-label="增加" />}>
-									<KeyboardArrowUpIcon fontSize={size} sx={{ transform: "translateY(2px)" }} />
+									<KeyboardArrowUpOutlinedIcon fontSize={size} sx={{ transform: "translateY(2px)" }} />
 								</BaseNumberField.Increment>
 								<BaseNumberField.Decrement render={<IconButton size={size} aria-label="减少" />}>
-									<KeyboardArrowDownIcon fontSize={size} sx={{ transform: "translateY(-2px)" }} />
+									<KeyboardArrowDownOutlinedIcon fontSize={size} sx={{ transform: "translateY(-2px)" }} />
 								</BaseNumberField.Decrement>
 							</InputAdornment>
 						}

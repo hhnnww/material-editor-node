@@ -18,5 +18,12 @@ export const appTheme = createTheme({
 	},
 	typography: {
 		fontFamily: FONT_FAMILY,
+		fontWeightLight: "normal",
+		fontWeightRegular: "normal",
+		fontWeightMedium: "normal",
+		fontWeightBold: "bold",
+		allVariants: {
+			fontWeight: "normal",
+		},
 	},
 });

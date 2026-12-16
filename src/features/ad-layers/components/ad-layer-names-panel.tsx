@@ -1,9 +1,9 @@
-import AddRoundedIcon from "@mui/icons-material/AddRounded";
-import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
-import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
-import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
-import EditRoundedIcon from "@mui/icons-material/EditRounded";
-import PlaylistAddRoundedIcon from "@mui/icons-material/PlaylistAddRounded";
+import AddOutlinedIcon from "@mui/icons-material/AddOutlined";
+import CheckOutlinedIcon from "@mui/icons-material/CheckOutlined";
+import CloseOutlinedIcon from "@mui/icons-material/CloseOutlined";
+import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
+import PlaylistAddOutlinedIcon from "@mui/icons-material/PlaylistAddOutlined";
 import {
 	Alert,
 	Button,
@@ -193,7 +193,7 @@ export function AdLayerNamesPanel() {
 						<Button
 							variant="outlined"
 							size="small"
-							startIcon={<PlaylistAddRoundedIcon fontSize="small" />}
+							startIcon={<PlaylistAddOutlinedIcon fontSize="small" />}
 							onClick={() => setBatchOpen(true)}
 						>
 							批量导入
@@ -204,7 +204,7 @@ export function AdLayerNamesPanel() {
 							size="small"
 							disabled={selectedIds.size === 0}
 							loading={deleteMutation.isPending}
-							startIcon={<DeleteOutlineRoundedIcon fontSize="small" />}
+							startIcon={<DeleteOutlineOutlinedIcon fontSize="small" />}
 							onClick={() => deleteMutation.mutate({ ids: Array.from(selectedIds) })}
 						>
 							批量删除 ({selectedIds.size})
@@ -230,7 +230,7 @@ export function AdLayerNamesPanel() {
 							variant="contained"
 							disabled={!newName.trim()}
 							loading={createMutation.isPending}
-							startIcon={<AddRoundedIcon fontSize="small" />}
+							startIcon={<AddOutlinedIcon fontSize="small" />}
 							onClick={handleAddSingle}
 							sx={{ flexShrink: 0 }}
 						>
@@ -328,16 +328,16 @@ export function AdLayerNamesPanel() {
 														disabled={!editingName.trim() || updateMutation.isPending}
 														onClick={() => saveEdit(row.id)}
 													>
-														<CheckRoundedIcon fontSize="small" />
+														<CheckOutlinedIcon fontSize="small" />
 													</IconButton>
 													<IconButton size="small" aria-label="取消" onClick={cancelEdit}>
-														<CloseRoundedIcon fontSize="small" />
+														<CloseOutlinedIcon fontSize="small" />
 													</IconButton>
 												</Stack>
 											) : (
 												<Stack direction="row" spacing={0.5} sx={{ justifyContent: "flex-end" }}>
 													<IconButton size="small" aria-label="编辑" onClick={() => startEdit(row.id, row.name)}>
-														<EditRoundedIcon fontSize="small" />
+														<EditOutlinedIcon fontSize="small" />
 													</IconButton>
 													<IconButton
 														size="small"
@@ -346,7 +346,7 @@ export function AdLayerNamesPanel() {
 														disabled={deleteMutation.isPending}
 														onClick={() => deleteMutation.mutate({ ids: [row.id] })}
 													>
-														<DeleteOutlineRoundedIcon fontSize="small" />
+														<DeleteOutlineOutlinedIcon fontSize="small" />
 													</IconButton>
 												</Stack>
 											)}
