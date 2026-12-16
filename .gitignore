@@ -9,7 +9,9 @@ dist-ssr
 .wrangler
 .output
 .vinxi
+.turbo
+.wxt
 __unconfig*
 todos.json
 
-data/*.db*
+**/data/*.db*

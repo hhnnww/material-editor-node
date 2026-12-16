@@ -8,11 +8,21 @@
 	"files": {
 		"ignoreUnknown": false,
 		"includes": [
-			"**/src/**/*",
-			"**/scripts/**/*",
-			"**/.vscode/**/*",
-			"**/vite.config.ts",
-			"!**/src/routeTree.gen.ts"
+			"apps/web/src/**/*",
+			"apps/web/scripts/**/*",
+			"apps/web/vite.config.ts",
+			"apps/chrome-extension/entrypoints/**/*",
+			"apps/chrome-extension/utils/**/*",
+			"apps/chrome-extension/wxt.config.ts",
+			"apps/adobe-cep/src/**/*.ts",
+			"apps/adobe-cep/src/**/*.tsx",
+			"apps/adobe-cep/scripts/**/*.mjs",
+			"apps/adobe-cep/vite.config.ts",
+			"apps/adobe-cep/vitest.config.ts",
+			".vscode/**/*",
+			"!**/routeTree.gen.ts",
+			"!**/.wxt/**/*",
+			"!**/.output/**/*"
 		]
 	},
 	"formatter": {

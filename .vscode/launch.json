@@ -1,16 +1,13 @@
 {
-	// 使用 IntelliSense 了解相关属性。
-	// 悬停以查看现有属性的描述。
-	// 欲了解更多信息，请访问: https://go.microsoft.com/fwlink/?linkid=830387
 	"version": "0.2.0",
 	"configurations": [
 		{
-			"name": "Debug dev script",
+			"name": "Debug web dev script",
 			"type": "node",
 			"request": "launch",
 			"cwd": "${workspaceFolder}",
-			"runtimeExecutable": "npm",
-			"runtimeArgs": ["run", "dev"],
+			"runtimeExecutable": "pnpm",
+			"runtimeArgs": ["run", "dev:web"],
 			"env": {
 				"NODE_OPTIONS": "--max-old-space-size=24096"
 			},
@@ -22,14 +19,20 @@
 			"request": "launch",
 			"name": "自动监测并运行当前文件",
 			"skipFiles": ["<node_internals>/**"],
-			// 🎯 核心改变：指定使用 node_modules 下的 tsx 来执行
-			"runtimeExecutable": "${workspaceFolder}/node_modules/.bin/tsx",
-			"autoAttachChildProcesses": false, // 💡 阻止 VS Code 重复附加子进程
-			"args": [
-				"watch", // 让 tsx 处于监听模式
-				"${file}"
-			],
+			"runtimeExecutable": "${workspaceFolder}/apps/web/node_modules/.bin/tsx",
+			"autoAttachChildProcesses": false,
+			"args": ["watch", "${file}"],
 			"console": "integratedTerminal"
+		},
+		{
+			"type": "extendscript-debug",
+			"request": "launch",
+			"name": "Launch Script in ExtendScript Engine"
+		},
+		{
+			"type": "extendscript-debug",
+			"request": "attach",
+			"name": "Attach to ExtendScript Engine"
 		}
 	]
 }

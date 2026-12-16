@@ -1,0 +1,34 @@
+{
+	"name": "@material-editor/adobe-cep",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"description": "Dual-extension Adobe CEP panel for Photoshop and Illustrator",
+	"scripts": {
+		"dev:ps": "cross-env CEP_TARGET=ps vite --port 3101 --open /ps.html",
+		"dev:ai": "cross-env CEP_TARGET=ai vite --port 3102 --open /ai.html",
+		"build": "node scripts/build-cep.mjs",
+		"link:cep": "node scripts/link-cep.mjs",
+		"test": "vitest run",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@emotion/react": "catalog:",
+		"@emotion/styled": "catalog:",
+		"@mui/icons-material": "catalog:",
+		"@mui/material": "catalog:",
+		"react": "catalog:",
+		"react-dom": "catalog:"
+	},
+	"devDependencies": {
+		"@types/node": "^22.10.2",
+		"@types/react": "catalog:",
+		"@types/react-dom": "catalog:",
+		"@vitejs/plugin-react": "^6.0.1",
+		"cross-env": "^10.1.0",
+		"typescript": "catalog:",
+		"vite": "^8.0.0",
+		"vite-plugin-singlefile": "^2.3.0",
+		"vitest": "^4.1.5"
+	}
+}
