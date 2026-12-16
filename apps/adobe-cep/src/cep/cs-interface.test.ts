@@ -9,6 +9,9 @@ describe("CEP bridge helpers", () => {
 		expect(buildHostCall("$._MATERIAL_CEP_AI", "addArtboardFromSelection")).toBe(
 			"$._MATERIAL_CEP_AI.addArtboardFromSelection()",
 		);
+		expect(buildHostCall("$._MATERIAL_CEP_AI", "addArtboardFromSelection", [], "C:\\ext\\jsx\\host.jsx")).toBe(
+			'$.evalFile("C:/ext/jsx/host.jsx"); $._MATERIAL_CEP_AI.addArtboardFromSelection()',
+		);
 	});
 
 	it("parses structured JSON result from ExtendScript", () => {

@@ -3,9 +3,10 @@ import DeleteSweepOutlinedIcon from "@mui/icons-material/DeleteSweepOutlined";
 import ErrorOutlineOutlinedIcon from "@mui/icons-material/ErrorOutlineOutlined";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import RefreshOutlinedIcon from "@mui/icons-material/RefreshOutlined";
+import RestartAltOutlinedIcon from "@mui/icons-material/RestartAltOutlined";
 import { Box, Chip, CssBaseline, Divider, IconButton, Stack, ThemeProvider, Tooltip, Typography } from "@mui/material";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
-import { getHostThemeInfo, isCepEnvironment, subscribeHostTheme } from "../cep/cs-interface";
+import { getHostThemeInfo, isCepEnvironment, reloadPanel, subscribeHostTheme } from "../cep/cs-interface";
 import type { HostThemeInfo, PanelLogEntry } from "../cep/types";
 import { createCepTheme } from "./theme";
 
@@ -61,13 +62,22 @@ export function PanelShell({
 						<Chip label={hostBadge} size="small" color="primary" variant="outlined" sx={{ height: 20 }} />
 						{isPreview && <Chip label="预览" size="small" variant="outlined" sx={{ height: 20 }} />}
 					</Stack>
-					<Tooltip title="刷新当前文档信息">
-						<span>
-							<IconButton size="small" onClick={onRefreshDoc} disabled={busy}>
-								<RefreshOutlinedIcon fontSize="small" />
-							</IconButton>
-						</span>
-					</Tooltip>
+					<Stack direction="row" spacing={0.25} sx={{ alignItems: "center" }}>
+						<Tooltip title="刷新当前文档信息">
+							<span>
+								<IconButton size="small" onClick={onRefreshDoc} disabled={busy}>
+									<RefreshOutlinedIcon fontSize="small" />
+								</IconButton>
+							</span>
+						</Tooltip>
+						<Tooltip title="热重载面板 UI（免重启宿主）">
+							<span>
+								<IconButton size="small" onClick={reloadPanel} disabled={busy}>
+									<RestartAltOutlinedIcon fontSize="small" />
+								</IconButton>
+							</span>
+						</Tooltip>
+					</Stack>
 				</Stack>
 
 				{/* Document Info Bar */}

@@ -21,6 +21,7 @@ interface AdobeCepHostEnvironment {
 interface AdobeCepGlobal {
 	evalScript: (script: string, callback?: (result: string) => void) => void;
 	getHostEnvironment: () => string;
+	getSystemPath: (pathType: string) => string;
 	addEventListener: (type: string, listener: (event: unknown) => void) => void;
 	removeEventListener: (type: string, listener: (event: unknown) => void) => void;
 }
@@ -54,9 +55,36 @@ export function parseCepResult<T = unknown>(raw: string): CepResult<T> {
 	}
 }
 
-export function buildHostCall(namespace: string, method: string, args: unknown[] = []): string {
+export function buildHostCall(
+	namespace: string,
+	method: string,
+	args: unknown[] = [],
+	hostScriptPath?: string,
+): string {
 	const serializedArgs = args.map((arg) => JSON.stringify(arg)).join(", ");
-	return `${namespace}.${method}(${serializedArgs})`;
+	const invoke = `${namespace}.${method}(${serializedArgs})`;
+	if (!hostScriptPath) {
+		return invoke;
+	}
+	const normalized = hostScriptPath.replace(/\\/g, "/");
+	return `$.evalFile(${JSON.stringify(normalized)}); ${invoke}`;
+}
+
+export function getHostScriptPath(): string | undefined {
+	if (!isCepEnvironment()) return undefined;
+	try {
+		const extPath = window.__adobe_cep__?.getSystemPath("extension");
+		if (!extPath) return undefined;
+		return `${extPath.replace(/\\/g, "/").replace(/\/$/, "")}/jsx/host.jsx`;
+	} catch {
+		return undefined;
+	}
+}
+
+export function reloadPanel(): void {
+	if (typeof window !== "undefined") {
+		window.location.reload();
+	}
 }
 
 export function evalHostMethod<T = unknown>(
@@ -64,7 +92,7 @@ export function evalHostMethod<T = unknown>(
 	method: string,
 	args: unknown[] = [],
 ): Promise<CepResult<T>> {
-	const script = buildHostCall(namespace, method, args);
+	const script = buildHostCall(namespace, method, args, getHostScriptPath());
 
 	if (!isCepEnvironment()) {
 		return Promise.resolve({
